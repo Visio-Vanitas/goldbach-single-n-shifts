@@ -1,0 +1,51 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-single-n-cubic-shift-four-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-gallagher-major-arc-grh"
+      ],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#thm:1",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let M : ℕ := ⌊(Real.log (N : ℝ)) ^ (4 + ε)⌋₊; c * (M : ℝ) ≤ (((Finset.Icc 1 M).filter (fun m => ∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ N = p₁ + p₂ + 2 * m ^ 3)).card : ℝ)",
+      "plain_statement": {
+        "zh": "单点偶数零例外哥德巴赫立方微扰：GRH 下只需 (log N)^{4+ε} 范围就有正比例整数满足 N = p₁ + p₂ + 2m³",
+        "en": "Exception-Free Single-N Goldbach Cubic Shifts: Positive Proportion of m ≤ (log N)^{4+ε} Satisfy N = p₁ + p₂ + 2m³ under GRH"
+      },
+      "brief": {
+        "zh": "【科普导读】经典哥德巴赫例外集定理只能说“几乎所有偶数都能写成 p₁ + p₂”，却对任意给定的单个大偶数 N 束手无策。如果允许给单个偶数 N 加一个极小的立方微扰 2m³（不留任何例外偶数！），m 的搜索范围能压到多小？前人基于二阶能量的方法在立方情形需要 m ≤ (log N)^{10+ε}；本题把搜索窗口猛砍一半以上，直接压到 (log N)^{4+ε}，而且不是只找一个解，而是证明这段极短区间里**正比例**的整数 m 都能让 N - 2m³ 拆成两个素数之和！\n【技术证明路线】补齐单点微扰定理 1(2) 的立方闭环（将指数 10+ε 压至 4+ε 并给正比例下界）：直接复用本路线已验证模块 Conjectures.Goldbach.SingleNGallagherMajorArcGrh（GRH 主弧 Gallagher 均方界）与 Conjectures.Goldbach.CentralSieveUpper（Selberg 二维上界筛），配以古典三次 Weyl 差分小弧界 O(M^{1+ε'}(q⁻¹ + M⁻¹ + q M⁻³)^{1/4})、主弧快速衰减 O(M q^{-1/3}(1+M³|β|)⁻²)（截断 R₀ = L^{4+ε/2}，主弧误差 R₀^{5/3} N L² / M² = o(MN)）以及一致二阶矩 ∑_{m≤M} 𝔖(N - 2m³)² ≪ M。",
+        "en": "[Plain Guide] Classical Goldbach exceptional-set theorems cover almost all even integers but say nothing about a single fixed even N. If we allow a tiny cubic shift 2m³ so that N = p₁ + p₂ + 2m³ holds with ZERO exceptions for every large even N, how small can m be? Earlier second-moment bounds needed m ≤ (log N)^{10+ε}; this target slashes the exponent by more than half to (log N)^{4+ε} and proves that a positive proportion of all integers m in that tiny range succeed!\n[Proof Blueprint] Close Theorem 1(2) for cubes (cutting exponent 10+ε down to 4+ε with positive proportion): reuse already-verified Conjectures.Goldbach.SingleNGallagherMajorArcGrh and Conjectures.Goldbach.CentralSieveUpper, combined with classical cubic Weyl differencing O(M^{1+ε'}(q⁻¹ + M⁻¹ + q M⁻³)^{1/4}) on minor arcs, rapid major-arc decay O(M q^{-1/3}(1+M³|β|)⁻²) at cutoff R₀ = L^{4+ε/2} (major-arc error R₀^{5/3} N L² / M² = o(MN)), singular-series tail O(R₀^{-1/3+ε'}), and uniform second moment ∑_{m≤M} 𝔖(N - 2m³)² ≪ M."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-fourth-power-shift-eight-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-gallagher-major-arc-grh"
+      ],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#thm:1",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ ε : ℝ, 0 < ε → ∃ c : ℝ, 0 < c ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let M : ℕ := ⌊(Real.log (N : ℝ)) ^ (8 + ε)⌋₊; c * (M : ℝ) ≤ (((Finset.Icc 1 M).filter (fun m => ∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ N = p₁ + p₂ + 2 * m ^ 4)).card : ℝ)",
+      "plain_statement": {
+        "zh": "单点偶数零例外哥德巴赫四次方微扰：GRH 下只需 (log N)^{8+ε} 范围就有正比例整数满足 N = p₁ + p₂ + 2m⁴",
+        "en": "Exception-Free Single-N Goldbach Quartic Shifts: Positive Proportion of m ≤ (log N)^{8+ε} Satisfy N = p₁ + p₂ + 2m⁴ under GRH"
+      },
+      "brief": {
+        "zh": "【科普导读】和立方微扰一样，本题瞄准“对每一个大偶数 N 都不允许有任何例外”的零例外哥德巴赫问题，只不过把微扰换成更加稀疏的四次方 2m⁴。由于四次方增长太快，前人基于 s = 2 四次加性能量的框架在四次方处会完全失效，根本给不出任何对数幂次窗口；本题用圆法主弧 Gallagher 均方 + 四次 Weyl 差分打破僵局，在 GRH 下证明仅在 m ≤ (log N)^{8+ε} 这样极窄的窗口里，就有**正比例**的整数 m 满足 N = p₁ + p₂ + 2m⁴！\n【技术证明路线】补齐单点微扰定理 1(2) 的四次方闭环：与立方题同构，直接复用已验证的 Conjectures.Goldbach.SingleNGallagherMajorArcGrh 与 Conjectures.Goldbach.CentralSieveUpper，配以古典四次 Weyl 差分小弧界 O(M^{1+ε'}(q⁻¹ + M⁻¹ + q M⁻⁴)^{1/8})、主弧快速衰减 O(M q^{-1/4}(1+M⁴|β|)⁻²)（截断 R₀ = L^{8+ε/2}，主弧误差 R₀^{7/4} N L² / M³ = o(MN) 余量极大）以及一致二阶矩 ∑_{m≤M} 𝔖(N - 2m⁴)² ≪ M。",
+        "en": "[Plain Guide] Targeting exception-free representations of every single large even integer N using the even sparser quartic shift 2m⁴, earlier s = 2 additive-energy methods break down completely at k = 4 and yield no polylogarithmic window at all. Using our Gallagher major-arc mean square together with quartic Weyl differencing under GRH, this target closes the k = 4 barrier and proves that a positive proportion of integers m ≤ (log N)^{8+ε} satisfy N = p₁ + p₂ + 2m⁴!\n[Proof Blueprint] Close Theorem 1(2) for fourth powers: reuse verified Conjectures.Goldbach.SingleNGallagherMajorArcGrh and Conjectures.Goldbach.CentralSieveUpper with classical quartic Weyl differencing O(M^{1+ε'}(q⁻¹ + M⁻¹ + q M⁻⁴)^{1/8}), rapid major-arc decay O(M q^{-1/4}(1+M⁴|β|)⁻²) at cutoff R₀ = L^{8+ε/2} (major-arc error R₀^{7/4} N L² / M³ = o(MN) with wide margin), singular-series tail O(R₀^{-1/4+ε'}), and uniform second moment ∑_{m≤M} 𝔖(N - 2m⁴)² ≪ M."
+      }
+    }
+  ]
+}

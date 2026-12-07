@@ -1,0 +1,30 @@
+name = "goldbach_single_n_shifts"
+version = "0.1.0"
+keywords = ["math", "number-theory", "analytic-number-theory", "goldbach", "lean4"]
+defaultTargets = ["SingleNShifts", "Conjectures", "VerifyAll"]
+allowNonModules = true
+
+# Mathlib pinned to the exact commit verified on CGandGameEngineLearner/goldbach-proofs
+# (Lean v4.36.0 release). Change lean-toolchain and this rev together or neither.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "SingleNShifts"
+srcDir = "lean"
+globs = ["SingleNShifts.+"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "Conjectures"
+srcDir = "lean"
+globs = ["Conjectures.+"]
+allowNonModules = true
+
+[[lean_lib]]
+name = "VerifyAll"
+srcDir = "lean"
+roots = ["VerifyAll"]
+allowNonModules = true

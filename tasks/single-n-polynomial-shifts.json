@@ -1,0 +1,137 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-single-n-smooth-quadratic-poisson",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#lem:poisson",
+      "statement": "∀ φ : ℝ → ℝ, (∀ j : ℕ, ContDiff ℝ j φ) → (∀ x : ℝ, 0 ≤ φ x) → Function.support φ ⊆ Set.Icc (1 / 2 : ℝ) 1 → ∃ C : ℝ, 0 < C ∧ ∀ (M q : ℕ) (a : ℤ) (θ : ℝ), 2 ≤ M → 1 ≤ q → q ≤ M → Int.gcd a q = 1 → let S : ℂ := Finset.sum (Finset.Icc 1 M) (fun m => (φ ((m : ℝ) / (M : ℝ)) : ℂ) * Complex.exp (((2 * Real.pi * ((m : ℝ) ^ 2 * θ) : ℝ) : ℂ) * Complex.I)); let β : ℝ := θ - (a : ℝ) / (q : ℝ); (|β| ≤ 1 / ((q : ℝ) * (M : ℝ)) → ‖S‖ ≤ C * ((M : ℝ) / Real.sqrt ((q : ℝ) * (1 + (M : ℝ) ^ 2 * |β|)) + Real.sqrt (M : ℝ))) ∧ (10 * q ≤ M → |β| ≤ 1 / (8 * (q : ℝ) * (M : ℝ)) → ‖S‖ ≤ C * ((M : ℝ) / (Real.sqrt (q : ℝ) * (1 + (M : ℝ) ^ 2 * |β|) ^ 2)))",
+      "plain_statement": {
+        "zh": "光滑权二次指数和的零对数损失泊松小弧界与主弧快速衰减界（无条件）",
+        "en": "Zero-log-loss smooth quadratic Poisson minor-arc bound and rapid major-arc decay (unconditional)"
+      },
+      "brief": {
+        "zh": "大颗粒无条件解析支柱（定理 1 支柱 1/3）：对紧支于 [1/2, 1] 的光滑非负权 φ，证明二次指数和 S_φ(θ) = ∑ φ(m/M) e(m² θ) 同时满足：(1) 在全圆 Dirichlet 逼近 |θ - a/q| ≤ 1/(qM) 下具有零 log M 损失的界 O(M / √(q(1 + M²|β|)) + √M)；(2) 在主弧 10q ≤ M, |β| ≤ 1/(8qM) 上因支撑远离原点而具有二次快速衰减 O(M / (√q (1 + M²|β|)²))。证法：按模 q 拆分做泊松求和，用完全二次高斯和界 |G_h(a,q)| ≤ √(2q) 与 van der Corput 二阶导数估计/分部积分。",
+        "en": "Coarse-grained unconditional analytic pillar (Theorem 1 pillar 1/3): for any smooth nonnegative bump φ supported in [1/2, 1], prove that S_φ(θ) = ∑ φ(m/M) e(m² θ) obeys both (1) a zero-log-loss global bound O(M / √(q(1 + M²|β|)) + √M) for |θ - a/q| ≤ 1/(qM), and (2) rapid major-arc decay O(M / (√q (1 + M²|β|)²)) for 10q ≤ M, |β| ≤ 1/(8qM). Proof: Poisson summation mod q, complete quadratic Gauss sum bound |G_h(a,q)| ≤ √(2q), van der Corput second-derivative test, and integration by parts."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-gallagher-major-arc-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "conditional",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#lem:gallagher",
+      "statement": "(∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ W : ℝ → ℝ, (∀ j : ℕ, ContDiff ℝ j W) → (∀ x : ℝ, 0 ≤ W x) → Function.support W ⊆ Set.Icc (1 / 5 : ℝ) (4 / 5) → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, 16 ≤ N₀ ∧ ∀ (N q : ℕ) (Δ : ℝ), N₀ ≤ N → 1 ≤ q → q ^ 4 ≤ N → 1 / (N : ℝ) ≤ Δ → Δ ≤ 1 / (2 * (q : ℝ)) → let e : ℝ → ℂ := fun t => Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Complex.I); let P : ℝ → ℂ := fun α => Finset.sum (Finset.Icc 1 N) (fun n => ((W ((n : ℝ) / (N : ℝ)) * (if Nat.Prime n then Real.log (n : ℝ) else 0) : ℝ) : ℂ) * e ((n : ℝ) * α)); let M_arc : ℝ → ℂ := fun β => ((((ArithmeticFunction.moebius q : ℤ) : ℝ) / (Nat.totient q : ℝ) : ℝ) : ℂ) * Finset.sum (Finset.Icc 1 N) (fun n => (W ((n : ℝ) / (N : ℝ)) : ℂ) * e ((n : ℝ) * β)); intervalIntegral (fun β : ℝ => Finset.sum ((Finset.Icc 1 q).filter (fun a => Nat.Coprime a q)) (fun a => ‖P ((a : ℝ) / (q : ℝ) + β) - M_arc β‖ ^ 2)) (-Δ) Δ MeasureTheory.volume ≤ C * (q : ℝ) * Δ * (N : ℝ) * (Real.log (N : ℝ)) ^ 2",
+      "plain_statement": {
+        "zh": "GRH 下光滑加权素数指数和的主弧 Gallagher 二阶均值估计",
+        "en": "GRH Gallagher major-arc L² mean square for smooth-weighted prime exponential sums"
+      },
+      "brief": {
+        "zh": "大颗粒 GRH 核心支柱（定理 1 支柱 2/3）：在 Dirichlet GRH 下，对光滑紧支权 W ⊂ [1/5, 4/5] 的素数指数和 P(α) 及主弧近似 M_arc(β)，证明对所有 1 ≤ q ≤ N^{1/4} 及 1/N ≤ Δ ≤ 1/(2q)，有 ∫_{-Δ}^{Δ} ∑_{(a,q)=1} |P(a/q+β) - M_arc(β)|² dβ ≪ q Δ N (log N)²。证法：按模 q 特征展开 + 加法特征正交性消除 φ(q) + Gallagher Sobolev 引理 + GRH 下的 Selberg–Saffari–Vaughan 等差数列短区间方差。",
+        "en": "Coarse-grained GRH core pillar (Theorem 1 pillar 2/3): assuming Dirichlet GRH, for smooth W supported in [1/5, 4/5], prove ∫_{-Δ}^{Δ} ∑_{(a,q)=1} |P(a/q+β) - M_arc(β)|² dβ ≪ q Δ N (log N)² uniformly for 1 ≤ q ≤ N^{1/4} and 1/N ≤ Δ ≤ 1/(2q). Proof: Dirichlet character expansion, additive orthogonality, Gallagher's Sobolev lemma, and GRH Selberg–Saffari–Vaughan short-interval variance in arithmetic progressions."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-major-main-and-sieve-l2",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "foundation",
+      "role": "lemma",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#lem:main-term",
+      "statement": "∀ W φ : ℝ → ℝ, (∀ j : ℕ, ContDiff ℝ j W) → (∀ x : ℝ, 0 ≤ W x) → Function.support W ⊆ Set.Icc (1 / 5 : ℝ) (4 / 5) → 0 < W (1 / 2) → (∀ j : ℕ, ContDiff ℝ j φ) → (∀ x : ℝ, 0 ≤ φ x) → Function.support φ ⊆ Set.Icc (1 / 2 : ℝ) 1 → 0 < φ (3 / 4) → ∃ c₀ C₁ C₂ : ℝ, 0 < c₀ ∧ 0 < C₁ ∧ 0 < C₂ ∧ ∃ N₀ : ℕ, ∀ N M R₀ : ℕ, N₀ ≤ N → Even N → (Real.log (N : ℝ)) ^ 2 ≤ (M : ℝ) → (M : ℝ) ^ 4 ≤ (N : ℝ) → (Real.log (N : ℝ)) ^ 2 ≤ (R₀ : ℝ) → 10 * R₀ ≤ M → let e : ℝ → ℂ := fun t => Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Complex.I); let M_arc : ℕ → ℝ → ℂ := fun q β => ((((ArithmeticFunction.moebius q : ℤ) : ℝ) / (Nat.totient q : ℝ) : ℝ) : ℂ) * Finset.sum (Finset.Icc 1 N) (fun n => (W ((n : ℝ) / (N : ℝ)) : ℂ) * e ((n : ℝ) * β)); let S_phi : ℝ → ℂ := fun θ => Finset.sum (Finset.Icc 1 M) (fun m => (φ ((m : ℝ) / (M : ℝ)) : ℂ) * e ((m : ℝ) ^ 2 * θ)); let θw : ℕ → ℝ := fun n => if Nat.Prime n then Real.log (n : ℝ) else 0; let R_W : ℕ → ℝ := fun v => Finset.sum (Finset.range (v + 1)) (fun p => (W ((p : ℝ) / (N : ℝ)) * θw p) * (W (((v - p : ℕ) : ℝ) / (N : ℝ)) * θw (v - p))); (c₀ * ((M : ℝ) * (N : ℝ)) ≤ (Finset.sum (Finset.Icc 1 R₀) (fun r => Finset.sum ((Finset.Icc 1 r).filter (fun c => Nat.Coprime c r)) (fun c => let q₁ : ℕ := (2 * r) / Nat.gcd c (2 * r); let q₂ : ℕ := (2 * r) / Nat.gcd (c + r) (2 * r); let rad : ℝ := (R₀ : ℝ) / (8 * (r : ℝ) * (M : ℝ) ^ 2); intervalIntegral (fun β : ℝ => (M_arc q₁ β ^ 2 * e (-(N : ℝ) * ((c : ℝ) / (2 * (r : ℝ)) + β)) + M_arc q₂ β ^ 2 * e (-(N : ℝ) * (((c : ℝ) + (r : ℝ)) / (2 * (r : ℝ)) + β))) * S_phi ((c : ℝ) / (r : ℝ) + 2 * β)) (-rad) rad MeasureTheory.volume))).re) ∧ (∃ S : ℕ → ℝ, (∀ m ∈ Finset.Icc 1 M, 0 ≤ S m ∧ R_W (N - 2 * m ^ 2) ≤ C₁ * (N : ℝ) * S m) ∧ Finset.sum (Finset.Icc 1 M) (fun m => (S m) ^ 2) ≤ C₂ * (M : ℝ))",
+      "plain_statement": {
+        "zh": "二次微扰主弧主项下界、无条件 Selberg 二维上界筛与一致奇异级数二阶矩（无条件）",
+        "en": "Quadratic-shift major-arc main term lower bound, Selberg 2D upper sieve, and uniform singular-series L² moment (unconditional)"
+      },
+      "brief": {
+        "zh": "大颗粒无条件算术与筛法支柱（定理 1 支柱 3/3）：对任意足够大偶数 N 与 (log N)² ≤ M ≤ N^{1/4}、R₀ ∈ [(log N)², M/10]，一次性证明：(1) 主弧 𝔐(R₀) 上 M_arc² e(-Nα) S_φ(2α) 的积分实部 ≥ c₀ M N（利用 2α = c/r + 2β 的两支提升及奇异级数截断余项 O(R₀^{-1/2+ε})）；(2) 存在非负包络 S(m)（即奇异级数 𝔖(N - 2m²)），满足无条件 Selberg 二维上界筛 R_W(N - 2m²) ≤ C₁ N S(m) 且对所有偶数 N 一致成立 ∑_{m≤M} S(m)² ≤ C₂ M（大素因子 p > log N 用 (1+4/L)^L ≤ e⁴，小素因子用 Rankin 截断）。",
+        "en": "Coarse-grained unconditional arithmetic and sieve pillar (Theorem 1 pillar 3/3): uniformly for large even N, (log N)² ≤ M ≤ N^{1/4}, and R₀ ∈ [(log N)², M/10], prove (1) the lifted major-arc main-term integral over 𝔐(R₀) is ≥ c₀ M N (with singular-series tail O(R₀^{-1/2+ε})), and (2) existence of a nonnegative envelope S(m) (the singular series 𝔖(N - 2m²)) obeying both the unconditional Selberg 2D upper-bound sieve R_W(N - 2m²) ≤ C₁ N S(m) and uniform second moment ∑_{m≤M} S(m)² ≤ C₂ M."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-square-shift-five-halves-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": false,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-smooth-quadratic-poisson",
+        "L-goldbach-single-n-gallagher-major-arc-grh",
+        "L-goldbach-single-n-major-main-and-sieve-l2"
+      ],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#thm:1",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∃ C₀ c₁ : ℝ, 0 < C₀ ∧ 0 < c₁ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let M : ℕ := ⌊C₀ * (Real.log (N : ℝ)) ^ ((5 : ℝ) / 2)⌋₊; c₁ * (M : ℝ) ≤ (((Finset.Icc 1 M).filter (fun m => ∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ N = p₁ + p₂ + 2 * m ^ 2)).card : ℝ)",
+      "plain_statement": {
+        "zh": "定理 1 总装目标：GRH 下对每个足够大偶数 N，纯 (log N)^{5/2} 范围内正比例整数 m 满足 N = p₁ + p₂ + 2m²",
+        "en": "Theorem 1 Target: under GRH, for every large even N, a positive proportion of integers m ≤ C₀ (log N)^{5/2} satisfy N = p₁ + p₂ + 2m²"
+      },
+      "brief": {
+        "zh": "定理 1 闭环总装题（将 hexagon:2611.01316v1 的平方微扰指数 5 腰斩至纯 5/2，且无 loglog N 与 ε 损失）：组合前述 3 道大颗粒支柱（光滑二次泊松界、GRH 主弧 Gallagher 均值、主弧主项与 Selberg/L² 包络），取平衡截断 R₀ = M (log N)^{-1/2}，通过 Parseval + 二进壳层求和 + Cauchy–Schwarz 完成端到端闭环。全部代数平衡与正比例推理已在 OnePlusOne/SingleNShifts/{Core,Assembly}.lean 中 0-sorry 核验。",
+        "en": "Theorem 1 closure target (halving hexagon:2611.01316v1's quadratic exponent 5 -> 5/2 with zero loglog N and zero ε): combine the three upstream pillars (smooth quadratic Poisson bound, GRH Gallagher major-arc mean square, and major-arc main term + Selberg/L² envelope) at balanced cutoff R₀ = M (log N)^{-1/2} via Parseval, dyadic shells, and Cauchy–Schwarz. All balancing and positive-proportion steps are already kernel-verified in OnePlusOne/SingleNShifts/{Core,Assembly}.lean."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-general-2s-energy-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "conditional",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#thm:2",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ s : ℝ, 1 ≤ s → ∃ C : ℝ, 0 < C ∧ ∃ X₀ : ℕ, ∀ X a q H : ℕ, X₀ ≤ X → X ≤ 2 * a → a ≤ X → Even a → 2 ≤ q → Even q → 1 ≤ H → 2000 * q * H ≤ X → (q : ℝ) * Real.sqrt (H : ℝ) ≤ (X : ℝ) / (Real.log (X : ℝ)) ^ 4 → ∀ D : Finset ℤ, (∀ k ∈ D, -(H : ℤ) ≤ k ∧ k ≤ (H : ℤ)) → (∀ k ∈ D, ¬∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ ((p₁ : ℤ) + (p₂ : ℤ) = (a : ℤ) + (q : ℤ) * k)) → ((D.card : ℝ) ^ (2 * s)) ≤ C * (Real.log (X : ℝ)) ^ (2 * s + 1) * Real.sqrt (H : ℝ) * intervalIntegral (fun α : ℝ => ‖Finset.sum D (fun k => Complex.exp (((2 * Real.pi * (k : ℝ) * α : ℝ) : ℂ) * Complex.I))‖ ^ (2 * s)) (0 : ℝ) 1 MeasureTheory.volume",
+      "plain_statement": {
+        "zh": "定理 2 发动机：GRH 下等差数列上缺失哥德巴赫偏移集的一般 L^{2s} 加性能量界",
+        "en": "Theorem 2 Engine: general L^{2s} additive-energy bound for missing Goldbach shifts on arithmetic progressions under GRH"
+      },
+      "brief": {
+        "zh": "大颗粒 GRH 通用发动机（把 hexagon:2611.01316v1 命题 3 从 s=2 推广至任意实数 s ≥ 1）：在 GRH 下，对任意可容许等差数列 a + qk（|k| ≤ H, q√H ≤ X / (log X)⁴）上的哥德巴赫例外偏移集 D，证明 |D|^{2s} ≪_s (log X)^{2s+1} √H · E_s(D)。证法：用素数模型核 V(α) 的 ‖V‖₁ ≪ L 与 ‖V‖₂² ≪ √H L³ 做 L^{2s/(2s-1)}–L^{2s} Hölder 插值（代数插值步已在 OnePlusOne/SingleNShifts/Interpolation.lean 中 0-sorry 核验）。",
+        "en": "Coarse-grained GRH general engine (upgrading hexagon:2611.01316v1 Proposition 3 from s=2 to all real s ≥ 1): under GRH, for any missing Goldbach shift set D ⊂ [-H, H] on an admissible progression a + qk (q√H ≤ X / (log X)⁴), prove |D|^{2s} ≪_s (log X)^{2s+1} √H · E_s(D). Proof: L^{2s/(2s-1)}–L^{2s} Hölder interpolation between ‖V‖₁ ≪ L and ‖V‖₂² ≪ √H L³ (algebraic interpolation already kernel-verified in OnePlusOne/SingleNShifts/Interpolation.lean)."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-prime-kth-power-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": false,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-general-2s-energy-grh"
+      ],
+      "imports": [],
+      "source": "single-n-shifts/paper/single_n_goldbach_shifts.tex#thm:2",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ k : ℕ, 3 ≤ k → ∀ ε δ : ℝ, 0 < ε → 0 < δ → let γ : ℝ := if k = 3 then 6 else if k = 4 then (17 : ℝ) / 2 else 2 * ((k : ℝ) + 1) + 2 / (k : ℝ); ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let M : ℕ := ⌊(Real.log (N : ℝ)) ^ (γ + ε)⌋₊; let P := (Finset.Icc 1 M).filter Nat.Prime; let Bad := P.filter (fun l => ¬∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ N = p₁ + p₂ + 2 * l ^ k); (Bad.card : ℝ) ≤ δ * (P.card : ℝ)",
+      "plain_statement": {
+        "zh": "定理 2 总装目标：GRH 下对所有次数 k ≥ 3 与每个足够大偶数 N，几乎所有素数 ℓ ≤ (log N)^{γ(k)+ε} 满足 N = p₁ + p₂ + 2ℓ^k",
+        "en": "Theorem 2 Target: under GRH, for all k ≥ 3 and every large even N, almost every prime ℓ ≤ (log N)^{γ(k)+ε} satisfies N = p₁ + p₂ + 2ℓ^k"
+      },
+      "brief": {
+        "zh": "定理 2 闭环总装题（打通原论文 s=2 在 k ≥ 4 全盘失效的任意高次素数幂）：将一般 L^{2s} 能量发动机 L-goldbach-single-n-general-2s-energy-grh 分别对接 Vaughan (1986) 立方 8 阶矩（k=3, s=4 ⇒ γ=6）、Hua/Vaughan 四次方 16 阶矩（k=4, s=8 ⇒ γ=17/2）以及 Bourgain–Demeter–Guth / Wooley (2016) Vinogradov 均值定理（k≥5, s=k(k+1)/2 ⇒ γ=2(k+1)+2/k），再用素数定理下界 π(M) ≫ M / log M 完成几乎全部素数比例界。",
+        "en": "Theorem 2 closure target (unlocking all degrees k ≥ 3 where s=2 fails for k ≥ 4): combine L-goldbach-single-n-general-2s-energy-grh with Vaughan's 8th moment for cubes (k=3, s=4 ⇒ γ=6), Hua/Vaughan's 16th moment for 4th powers (k=4, s=8 ⇒ γ=17/2), and the Bourgain–Demeter–Guth / Wooley Vinogradov mean value theorem (k≥5, s=k(k+1)/2 ⇒ γ=2(k+1)+2/k), plus the prime number theorem lower bound π(M) ≫ M / log M."
+      }
+    }
+  ]
+}
