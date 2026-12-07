@@ -3,6 +3,7 @@ import Conjectures.Goldbach.SingleNGallagherMajorArcGrh
 import Conjectures.Goldbach.SingleNMajorMainAndSieveL2
 import Conjectures.Goldbach.SingleNSquareShiftFiveHalvesGrh
 import Conjectures.Goldbach.SingleNSquareShiftAsymptoticGrh
+import Conjectures.Goldbach.SingleNQuadraticPolyShiftGrh
 import Conjectures.Goldbach.SingleNCubicShiftFourGrh
 import Conjectures.Goldbach.SingleNFourthPowerShiftEightGrh
 import Conjectures.Goldbach.SingleNCubicQuarticAsymptoticGrh
@@ -16,7 +17,7 @@ import SingleNShifts.CommunityTaskStatements
 # End-to-End Axiom & Closure Audit (`VerifyAll.lean`)
 
 Compiling this file checks the complete transitive Lean 4.36.0 closure
-(38 library modules: 29 route-specific modules + 5 upstream `goldbach-proofs` modules
+(44 library modules: 35 route-specific modules + 5 upstream `goldbach-proofs` modules
 + 4 local `SingleNShifts` modules) and prints the exact kernel axiom footprint
 of every main theorem. Every theorem must depend strictly on a subset of
 `[propext, Classical.choice, Quot.sound]`, with Dirichlet GRH passed purely
@@ -29,6 +30,9 @@ as an explicit Mathlib `DirichletCharacter.LFunction` hypothesis.
 #print axioms Conjectures.Goldbach.SingleNMajorMainAndSieveL2
 #print axioms Conjectures.Goldbach.SingleNSquareShiftFiveHalvesGrh
 #print axioms Conjectures.Goldbach.SingleNSquareShiftAsymptoticGrh
+
+-- Theorem 2 (general quadratic polynomial shifts f(m) = a m^2 + b m + c)
+#print axioms Conjectures.Goldbach.SingleNQuadraticPolyShiftGrh
 
 -- Theorem 1(2) main theorems (k = 3, 4 positive proportion & full asymptotic formulas)
 #print axioms Conjectures.Goldbach.SingleNCubicShiftFourGrh

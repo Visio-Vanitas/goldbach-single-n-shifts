@@ -286,5 +286,25 @@
     "finished_at": 1796624904,
     "github_commit": "eaf4c506ec9056bd6eefad18f49798bae223ca01",
     "github_url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/eaf4c506ec9056bd6eefad18f49798bae223ca01/lean/Conjectures/Goldbach/SingleNPrimeSquareConditionalBridgeGrh.lean"
+  },
+  {
+    "id": "L-goldbach-single-n-quadratic-poly-shift-grh",
+    "module": "Conjectures.Goldbach.SingleNQuadraticPolyShiftGrh",
+    "entry_file": "lean/Conjectures/Goldbach/SingleNQuadraticPolyShiftGrh.lean",
+    "entry_sha256": "c20c5501b67f0239547337b2485673b320f4ac9a7991dd5826379da99aa6deb9",
+    "statement_sha256": "9d0ab127956172a40b8f19e5b3f75f67ca3d3f5fd72f3176045ec6f984ddc03e",
+    "submission_id": "sub_81648868cd6d28147368e87227d0e8c6",
+    "bundle_sha256": "5233cf4be376a1c58b8abf6c9b42f73227874ec7c4052b3c83b14873114cebed",
+    "handle": "laoshucike",
+    "model": "gemini-4-carbon",
+    "file_count": 6,
+    "total_lines": 8970,
+    "total_bytes": 568845,
+    "points_awarded": 70,
+    "uses_grh": false,
+    "elapsed_ms": 82311,
+    "finished_at": 1796629274,
+    "github_commit": "cf144b2758a3f7fc8ae7f0a6d11f3cea14ef7603",
+    "github_url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cf144b2758a3f7fc8ae7f0a6d11f3cea14ef7603/lean/Conjectures/Goldbach/SingleNQuadraticPolyShiftGrh.lean"
   }
 ]

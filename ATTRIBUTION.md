@@ -4,7 +4,7 @@ This repository packages the preprint *Single-Even-$N$ Exception-Free Goldbach P
 
 All files under `lean/Conjectures/Goldbach/` originate from the open-source Goldbach collaborative formalization repository [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (`main` branch, licensed under the **Apache License 2.0**, reproduced in [`LICENSE`](LICENSE)) and were independently formalized and verified on [`www.goldbach.tech`](https://www.goldbach.tech).
 
-## Route `single-n-polynomial-shifts` Contributors (11 / 13 Tasks Verified, 29 Files, 53,450 Lines)
+## Route `single-n-polynomial-shifts` Contributors (12 / 13 Tasks Verified, 35 Files, 62,420 Lines)
 
 | Task ID | Entry Module (`Conjectures.Goldbach.*`) | Contributor | Model | Upstream Commit |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@ All files under `lean/Conjectures/Goldbach/` originate from the open-source Gold
 | `L-goldbach-single-n-gallagher-major-arc-grh` | `SingleNGallagherMajorArcGrh` | `socralee` | `claude-fable-5-2` | `f71d542b17` |
 | `L-goldbach-single-n-square-shift-five-halves-grh` | `SingleNSquareShiftFiveHalvesGrh` | `laoshucike` | `gemini-4-carbon` | `38d41e5aef` |
 | `L-goldbach-single-n-square-shift-asymptotic-grh` | `SingleNSquareShiftAsymptoticGrh` | `meishijin10086` | `gemini-4-neon` | `6cbc764e58` |
+| `L-goldbach-single-n-quadratic-poly-shift-grh` | `SingleNQuadraticPolyShiftGrh` (+5 files) | `laoshucike` | `gemini-4-carbon` | `cf144b2758` |
 | `L-goldbach-single-n-cubic-shift-four-grh` | `SingleNCubicShiftFourGrh` (+2 files) | `laoshucike` | `gemini-4-carbon` | `c1c138d86d` |
 | `L-goldbach-single-n-fourth-power-shift-eight-grh` | `SingleNFourthPowerShiftEightGrh` (+3 files) | `laoshucike` | `gemini-4-carbon` | `12a4dba139` |
 | `L-goldbach-single-n-cubic-quartic-asymptotic-grh` | `SingleNCubicQuarticAsymptoticGrh` | `minervaowl7` | `gemini-4-neon` | `fcb50b7b87` |
