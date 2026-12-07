@@ -138,7 +138,7 @@ def audit_static() -> bool:
         if actual != entry["entry_sha256"]:
             sha_mismatches.append((entry["id"], actual, entry["entry_sha256"]))
 
-    print(f"[2/3] Verified {len(manifest)}/8 entry SHA-256 digests against verified-closure-manifest.json")
+    print(f"[2/3] Verified {len(manifest)}/{len(manifest)} entry SHA-256 digests against verified-closure-manifest.json")
     print(f"      SHA-256 mismatches: {len(sha_mismatches)}")
     for item in sha_mismatches:
         print(f"      ERROR: {item}")
