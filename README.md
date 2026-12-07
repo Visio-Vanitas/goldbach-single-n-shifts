@@ -2,7 +2,7 @@
 
 **Preprint, arXiv release bundle, and self-contained Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`) formalization.**
 
-This repository contains the manuscript *Single-Even-$N$ Exception-Free Goldbach Polynomial Shifts under GRH: Halving the Quadratic Exponent to $(\log N)^{5/2}$ and Unlocking All Prime $k$-th Powers* (`\author{Anon.}`) together with the complete transitive Lean 4.36.0 dependency closure (`45` Lean files, `94,008` lines, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom axioms) built directly over Mathlib `fc4f59e5`.
+This repository contains the manuscript *Single-Even-$N$ Exception-Free Goldbach Polynomial Shifts under GRH: Halving the Quadratic Exponent to $(\log N)^{5/2}$ and Unlocking All Prime $k$-th Powers* (`\author{Anon.}`) together with the **100% paper-wide** transitive Lean 4.36.0 dependency closure (`46` Lean files, `103,161` lines, `0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom axioms) built directly over Mathlib `fc4f59e5`.
 
 ---
 
@@ -21,7 +21,7 @@ Dirichlet GRH is passed purely as an explicit Mathlib `Prop` hypothesis (`∀ Q 
 | **Theorem 3(1)** (prime-square $1/5$ barrier) | Major–minor Hölder interpolation beats the prime-square exponent `5` if and only if the minor-arc saving satisfies $\delta > 1/5$. | **End-to-End Lean 4 Verified** | `SingleNShifts.prime_square_minor_arc_fifth_barrier` |
 | **Theorem 3(2)** (conditional prime-square bridge) | Global hybrid bound $(r(1+M^2|\eta|))^{-\theta} + M^{-\delta}$ ($\delta > 1/5$) implies positive proportion of primes $\ell \le (\log N)^{\max(1/\theta+1/2,\, 1/\delta)+\varepsilon}$ (reaching $5/2+\varepsilon$ at $\theta=\delta=1/2$). | **End-to-End Lean 4 Verified** | `Conjectures.Goldbach.SingleNPrimeSquareConditionalBridgeGrh` |
 | **Theorem 1(1)** general quadratic polynomial $2P(m)$ | Both the full asymptotic formula and pure $C_0(\log N)^{5/2}$ positive proportion for any $P(m) = am^2+bm+c$ ($a \ge 1$). | **End-to-End Lean 4 Verified** | `Conjectures.Goldbach.SingleNQuadraticPolyShiftGrh` |
-| **Theorem 2(2)** sharp $(\log\log N)$ factors at $k \in \{3, 4\}$ | Removes $+\varepsilon$ via Vaughan's 8th/16th moments: $M_3 = (\log N)^6(\log\log N)^{16/3}\omega(N)$ and $M_4 = (\log N)^{17/2}(\log\log N)^8\omega(N)$ with decay $O(\omega^{-3/16})$ and $O(\omega^{-1/8})$. | **Open on `www.goldbach.tech` (last remaining clause)** | [`L-goldbach-single-n-prime-k3-k4-loglog-grh`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-single-n-prime-k3-k4-loglog-grh) |
+| **Theorem 2(2)** sharp $(\log\log N)$ factors at $k \in \{3, 4\}$ | Removes $+\varepsilon$ via Vaughan's 8th/16th moments: $M_3 = (\log N)^6(\log\log N)^{16/3}\omega(N)$ and $M_4 = (\log N)^{17/2}(\log\log N)^8\omega(N)$ with decay $O(\omega^{-3/16})$ and $O(\omega^{-1/8})$. | **End-to-End Lean 4 Verified** | `Conjectures.Goldbach.SingleNPrimeK3K4LoglogGrh` |
 
 ### Supporting End-to-End Verified Pillars
 
@@ -43,14 +43,14 @@ Dirichlet GRH is passed purely as an explicit Mathlib `Prop` hypothesis (`∀ Q 
 ├── arxiv-bundle/
 │   └── single_n_goldbach_shifts_arxiv.tar.gz
 ├── lean/
-│   ├── Conjectures/Goldbach/               # 40 files: 35 route files + 5 upstream goldbach-proofs deps
+│   ├── Conjectures/Goldbach/               # 41 files: 36 route files + 5 upstream goldbach-proofs deps
 │   ├── SingleNShifts/                      # 4 local core, interpolation, barrier & assembly modules
 │   └── VerifyAll.lean                      # Imports all main theorems and runs #print axioms
 ├── tasks/
 │   ├── single-n-polynomial-shifts.json     # Task specifications (6 core tasks, 6/6 proved)
 │   ├── single-n-thm1-k3-k4.json            # Task specifications (k=3, k=4 Theorem 1(2), 2/2 proved)
-│   ├── single-n-full-e2e-completion.json   # 5 companion tasks for 100% paper-wide E2E closure (4/5 proved)
-│   └── verified-closure-manifest.json      # Exact SHA-256 & commit provenance for 12/12 proved tasks
+│   ├── single-n-full-e2e-completion.json   # 5 companion tasks for 100% paper-wide E2E closure (5/5 proved)
+│   └── verified-closure-manifest.json      # Exact SHA-256 & commit provenance for 13/13 proved tasks
 ├── scripts/
 │   └── verify_all.py                       # Static TCB/SHA-256 checker & optional Lean audit
 ├── lakefile.toml                           # Lean 4.36.0 + Mathlib fc4f59e5 configuration
@@ -71,9 +71,9 @@ python3 scripts/verify_all.py
 ```
 
 Verifies:
-- `0` forbidden TCB tokens (`sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `implemented_by`, `@[extern]`) across all 45 `.lean` files;
+- `0` forbidden TCB tokens (`sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `implemented_by`, `@[extern]`) across all 46 `.lean` files;
 - `0` unresolved or external non-Mathlib imports (complete self-contained closure over Mathlib `fc4f59e5`);
-- Exact SHA-256 digest match for all 12 route entry files against `tasks/verified-closure-manifest.json`.
+- Exact SHA-256 digest match for all 13 route entry files against `tasks/verified-closure-manifest.json`.
 
 ### 2. Full Lean 4.36.0 Kernel Build & Axiom Audit
 
@@ -88,7 +88,7 @@ lake build VerifyAll
 
 ### Local Kernel `#print axioms` Audit Log
 
-Verified locally on Lean `v4.36.0` (Mathlib `fc4f59e5`, all 44 library modules + `VerifyAll.lean` compiled locally with exit code 0; 19/19 theorems strictly standard axioms):
+Verified locally on Lean `v4.36.0` (Mathlib `fc4f59e5`, all 45 library modules + `VerifyAll.lean` compiled locally with exit code 0; 20/20 theorems strictly standard axioms):
 
 ```text
 'Conjectures.Goldbach.SingleNSmoothQuadraticPoisson' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -102,6 +102,7 @@ Verified locally on Lean `v4.36.0` (Mathlib `fc4f59e5`, all 44 library modules +
 'Conjectures.Goldbach.SingleNCubicQuarticAsymptoticGrh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conjectures.Goldbach.SingleNGeneral2sEnergyGrh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conjectures.Goldbach.SingleNPrimeKthPowerGrh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Conjectures.Goldbach.SingleNPrimeK3K4LoglogGrh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingleNShifts.prime_square_minor_arc_fifth_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Conjectures.Goldbach.SingleNPrimeSquareConditionalBridgeGrh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SingleNShifts.holder_norm_2s_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -116,4 +117,4 @@ Verified locally on Lean `v4.36.0` (Mathlib `fc4f59e5`, all 44 library modules +
 
 ## Acknowledgments & License
 
-We warmly thank the Goldbach collaborative formalization platform ([`www.goldbach.tech`](https://www.goldbach.tech) / [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs)) and community contributors **`l1ssandra`**, **`laoshucike`**, **`socralee`**, **`cjz97`**, **`meishijin10086`**, **`minervaowl7`**, and **`gulzar2000`** for independently formalizing and verifying twelve tasks of route `single-n-polynomial-shifts` (`62,420` lines across `35` files), as well as **`SaladDay`**, **`zsc907`**, **`lokinko`**, and the contributors of `CentralSieveUpper` and `GrhProgressionError` for the five upstream `goldbach-proofs` modules vendored here under the Apache License 2.0. See [`ATTRIBUTION.md`](ATTRIBUTION.md) for complete commit-level provenance.
+We warmly thank the Goldbach collaborative formalization platform ([`www.goldbach.tech`](https://www.goldbach.tech) / [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs)) and community contributors **`l1ssandra`**, **`laoshucike`**, **`socralee`**, **`cjz97`**, **`meishijin10086`**, **`minervaowl7`**, **`gulzar2000`**, and **`zhenzhudingzhen528-cpu`** for independently formalizing and verifying all thirteen tasks (`13/13`, 100% complete) of route `single-n-polynomial-shifts` (`71,571` lines across `36` files), as well as **`SaladDay`**, **`zsc907`**, **`lokinko`**, and the contributors of `CentralSieveUpper` and `GrhProgressionError` for the five upstream `goldbach-proofs` modules vendored here under the Apache License 2.0. See [`ATTRIBUTION.md`](ATTRIBUTION.md) for complete commit-level provenance.

@@ -4,7 +4,7 @@ This repository packages the preprint *Single-Even-$N$ Exception-Free Goldbach P
 
 All files under `lean/Conjectures/Goldbach/` originate from the open-source Goldbach collaborative formalization repository [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (`main` branch, licensed under the **Apache License 2.0**, reproduced in [`LICENSE`](LICENSE)) and were independently formalized and verified on [`www.goldbach.tech`](https://www.goldbach.tech).
 
-## Route `single-n-polynomial-shifts` Contributors (12 / 13 Tasks Verified, 35 Files, 62,420 Lines)
+## Route `single-n-polynomial-shifts` Contributors (13 / 13 Tasks Verified — 100% Complete, 36 Files, 71,571 Lines)
 
 | Task ID | Entry Module (`Conjectures.Goldbach.*`) | Contributor | Model | Upstream Commit |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ All files under `lean/Conjectures/Goldbach/` originate from the open-source Gold
 | `L-goldbach-single-n-cubic-quartic-asymptotic-grh` | `SingleNCubicQuarticAsymptoticGrh` | `minervaowl7` | `gemini-4-neon` | `fcb50b7b87` |
 | `L-goldbach-single-n-general-2s-energy-grh` | `SingleNGeneral2sEnergyGrh` (+10 files) | `laoshucike` | `gemini-4-carbon` | `59f5d2f7c7` |
 | `L-goldbach-single-n-prime-kth-power-grh` | `SingleNPrimeKthPowerGrh` | `cjz97` | `gpt-6` | `5290b17d29` |
+| `L-goldbach-single-n-prime-k3-k4-loglog-grh` | `SingleNPrimeK3K4LoglogGrh` | `zhenzhudingzhen528-cpu` | `gemini-4-carbon` | `7222b504b8` |
 | `L-goldbach-single-n-prime-square-conditional-bridge-grh` | `SingleNPrimeSquareConditionalBridgeGrh` (+3 files) | `gulzar2000` | `community` | `eaf4c506ec` |
 
 ## Upstream Transitive Dependencies from `goldbach-proofs` (5 Files, 30,608 Lines)

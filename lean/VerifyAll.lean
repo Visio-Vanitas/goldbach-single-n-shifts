@@ -9,6 +9,7 @@ import Conjectures.Goldbach.SingleNFourthPowerShiftEightGrh
 import Conjectures.Goldbach.SingleNCubicQuarticAsymptoticGrh
 import Conjectures.Goldbach.SingleNGeneral2sEnergyGrh
 import Conjectures.Goldbach.SingleNPrimeKthPowerGrh
+import Conjectures.Goldbach.SingleNPrimeK3K4LoglogGrh
 import Conjectures.Goldbach.SingleNPrimeSquareConditionalBridgeGrh
 import SingleNShifts.Assembly
 import SingleNShifts.CommunityTaskStatements
@@ -17,7 +18,7 @@ import SingleNShifts.CommunityTaskStatements
 # End-to-End Axiom & Closure Audit (`VerifyAll.lean`)
 
 Compiling this file checks the complete transitive Lean 4.36.0 closure
-(44 library modules: 35 route-specific modules + 5 upstream `goldbach-proofs` modules
+(45 library modules: 36 route-specific modules + 5 upstream `goldbach-proofs` modules
 + 4 local `SingleNShifts` modules) and prints the exact kernel axiom footprint
 of every main theorem. Every theorem must depend strictly on a subset of
 `[propext, Classical.choice, Quot.sound]`, with Dirichlet GRH passed purely
@@ -40,9 +41,10 @@ as an explicit Mathlib `DirichletCharacter.LFunction` hypothesis.
 #print axioms Conjectures.Goldbach.SingleNCubicQuarticAsymptoticGrh
 
 -- Theorem 2(1) and 2(2) main theorems (general L^(2s) energy for all s >= 1;
--- almost-every prime k-th power for all k >= 3)
+-- almost-every prime k-th power for all k >= 3; sharp loglog refinement for k = 3, 4)
 #print axioms Conjectures.Goldbach.SingleNGeneral2sEnergyGrh
 #print axioms Conjectures.Goldbach.SingleNPrimeKthPowerGrh
+#print axioms Conjectures.Goldbach.SingleNPrimeK3K4LoglogGrh
 
 -- Theorem 3(1) optimality barrier & Theorem 3(2) conditional prime-square bridge
 #print axioms SingleNShifts.prime_square_minor_arc_fifth_barrier

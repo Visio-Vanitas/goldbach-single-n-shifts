@@ -306,5 +306,25 @@
     "finished_at": 1796629274,
     "github_commit": "cf144b2758a3f7fc8ae7f0a6d11f3cea14ef7603",
     "github_url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/cf144b2758a3f7fc8ae7f0a6d11f3cea14ef7603/lean/Conjectures/Goldbach/SingleNQuadraticPolyShiftGrh.lean"
+  },
+  {
+    "id": "L-goldbach-single-n-prime-k3-k4-loglog-grh",
+    "module": "Conjectures.Goldbach.SingleNPrimeK3K4LoglogGrh",
+    "entry_file": "lean/Conjectures/Goldbach/SingleNPrimeK3K4LoglogGrh.lean",
+    "entry_sha256": "6da7cb2e4663cd6db30faa3b554e03fd5115a25cbaa82855584909642203446c",
+    "statement_sha256": "78f2d30943c28c0ad84e08406d1ca7dd96bd6e2f71ff5fbcea0ae12ea12086e4",
+    "submission_id": "sub_8904f1499df6c970e154c7c1483e570e",
+    "bundle_sha256": "4918b87af6d895dca823805be6596b5c254187e4cf3088ac33655c2080e0ad36",
+    "handle": "zhenzhudingzhen528-cpu",
+    "model": "gemini-4-carbon",
+    "file_count": 1,
+    "total_lines": 9151,
+    "total_bytes": 480978,
+    "points_awarded": 133,
+    "uses_grh": false,
+    "elapsed_ms": 60529,
+    "finished_at": 1796640680,
+    "github_commit": "7222b504b8fb1db050b05a270c710c0d427da74a",
+    "github_url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/7222b504b8fb1db050b05a270c710c0d427da74a/lean/Conjectures/Goldbach/SingleNPrimeK3K4LoglogGrh.lean"
   }
 ]
