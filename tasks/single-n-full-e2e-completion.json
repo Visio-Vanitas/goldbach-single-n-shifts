@@ -1,0 +1,128 @@
+{
+  "desk": "goldbach",
+  "tasks": [
+    {
+      "id": "L-goldbach-single-n-square-shift-asymptotic-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-smooth-quadratic-poisson",
+        "L-goldbach-single-n-gallagher-major-arc-grh",
+        "L-goldbach-single-n-major-main-and-sieve-l2"
+      ],
+      "imports": [],
+      "source": "paper/single_n_goldbach_shifts.tex#thm:1",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ W φ : ℝ → ℝ, (∀ j : ℕ, ContDiff ℝ j W) → (∀ x : ℝ, 0 ≤ W x) → Function.support W ⊆ Set.Icc (1 / 5 : ℝ) (4 / 5) → (∀ j : ℕ, ContDiff ℝ j φ) → (∀ x : ℝ, 0 ≤ φ x) → Function.support φ ⊆ Set.Icc (1 / 2 : ℝ) 1 → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N M : ℕ, N₀ ≤ N → Even N → (Real.log (N : ℝ)) ^ 2 ≤ (M : ℝ) → (M : ℝ) ^ 4 ≤ (N : ℝ) → let θw : ℕ → ℝ := fun n => if Nat.Prime n then Real.log (n : ℝ) else 0; let R_W : ℕ → ℝ := fun v => Finset.sum (Finset.range (v + 1)) (fun p => (W ((p : ℝ) / (N : ℝ)) * θw p) * (W (((v - p : ℕ) : ℝ) / (N : ℝ)) * θw (v - p))); let c_W : ℝ := intervalIntegral (fun u : ℝ => W u * W (1 - u)) 0 1 MeasureTheory.volume; let C₂ : ℝ := tprod (fun p : ℕ => if Nat.Prime p ∧ 2 < p then (1 - 1 / ((p : ℝ) - 1) ^ 2) else 1); let S_gold : ℕ → ℝ := fun v => 2 * C₂ * Finset.prod (v.primeFactors.filter (fun p => 2 < p)) (fun p => ((p : ℝ) - 1) / ((p : ℝ) - 2)); |Finset.sum (Finset.Icc 1 M) (fun m => φ ((m : ℝ) / (M : ℝ)) * R_W (N - 2 * m ^ 2)) - c_W * (N : ℝ) * Finset.sum (Finset.Icc 1 M) (fun m => φ ((m : ℝ) / (M : ℝ)) * S_gold (N - 2 * m ^ 2))| ≤ C * (N : ℝ) * (Real.log (N : ℝ)) ^ ((5 : ℝ) / 4) * Real.sqrt (M : ℝ)",
+      "plain_statement": {
+        "zh": "定理 1(1) 完整渐近公式：GRH 下对任意大偶数 N 与全区间 (log N)² ≤ M ≤ N^{1/4}，光滑加权平方微扰哥德巴赫计数满足误差 O(N (log N)^{5/4} √M) 的精确 Hardy–Littlewood 渐近公式",
+        "en": "Theorem 1(1) Full Hardy–Littlewood Asymptotic Formula: under GRH, for every large even N and all (log N)² ≤ M ≤ N^{1/4}, ∑ φ(m/M) R_W(N - 2m²) = c_W N ∑ φ(m/M) 𝔖(N - 2m²) + O(N (log N)^{5/4} √M)"
+      },
+      "brief": {
+        "zh": "【科普导读】此前我们已形式化了“在纯 (log N)^{5/2} 范围内有正比例的 m 让 N - 2m² 拆成两个素数之和”。这道题更进一步：不仅证明有解，还把 N - 2m² 的哥德巴赫素数拆法总数**精确算了出来**！对任意给定的单个大偶数 N（零例外）和整个宽区间 (log N)² ≤ M ≤ N^{1/4}，光滑加权素数对总数与 Hardy–Littlewood 奇异级数预测主项之间的误差被严密锁在 O(N (log N)^{5/4} √M) 以内——只要 M / (log N)^{5/2} → ∞，相对误差就趋于 0。\n【技术证明路线】补齐论文定理 1(1) 的完整渐近等式 Eq. (1)：直接复用已验证的 Conjectures.Goldbach.SingleNSmoothQuadraticPoisson、SingleNGallagherMajorArcGrh、SingleNMajorMainAndSieveL2。取平衡截断 R₀ = ⌊M (log N)^{-1/2}⌋：(1) 小弧由零对数损失泊松界 + Parseval 得 O(N L (M/√R₀ + √M)) = O(N L^{5/4} √M)；(2) 主弧 E² 替换项由二进壳层 + Gallagher L² 均方得 O(R₀^{3/2} N L² / M) = O(N L^{5/4} √M)；(3) 交叉项 2 M_{a,q} E_{a,q} 利用 |M_{a,q}(β)| 局部化在 |β| ≪ 1/N 上做壳层 Cauchy–Schwarz，得 O(M N^{1/2} L R₀^{1/2}) ≪ N^{7/8} L ≪ N L^{5/4} √M（覆盖至 M = N^{1/4} 无损失）；(4) 主弧奇异级数截断尾 ∑_{r>R₀} μ(r)²/(φ(r)√r) ≪ R₀^{-1/2}（由 ∑_{r≤X} r/φ(r) ≪ X 分部求和，无 ε 损失），误差 O(M N R₀^{-1/2}) = O(N L^{1/4} √M) ≪ N L^{5/4} √M；(5) 平移误差 O(M³) ≤ O(N^{3/4}) ≪ N L^{5/4} √M。",
+        "en": "[Plain Guide] Previously we formalized positive proportion of m ≤ C₀ (log N)^{5/2} giving N = p₁ + p₂ + 2m². This target upgrades existence to the full quantitative Hardy–Littlewood asymptotic formula across the entire range (log N)² ≤ M ≤ N^{1/4} for every single large even N (zero exceptions): the weighted Goldbach count matches c_W N ∑ φ(m/M) 𝔖(N - 2m²) up to error O(N (log N)^{5/4} √M), giving full asymptotic equivalence whenever M / (log N)^{5/2} → ∞.\n[Proof Blueprint] Close Theorem 1(1) Eq. (1) end-to-end by reusing verified Conjectures.Goldbach.SingleNSmoothQuadraticPoisson, SingleNGallagherMajorArcGrh, and SingleNMajorMainAndSieveL2 at cutoff R₀ = ⌊M (log N)^{-1/2}⌋: (1) minor arcs O(N L^{5/4} √M); (2) major-arc E² term O(R₀^{3/2} N L² / M) = O(N L^{5/4} √M); (3) cross term 2 M_{a,q} E_{a,q} using rapid decay of |M_{a,q}(β)| at scale |β| ~ 2^j/N gives O(M N^{1/2} L R₀^{1/2}) ≪ N^{7/8} L ≪ N L^{5/4} √M across all M ≤ N^{1/4}; (4) singular-series tail ∑_{r>R₀} (φ(r)√r)^{-1} ≪ R₀^{-1/2} via ∑_{r≤X} r/φ(r) ≪ X (zero ε loss) gives O(M N R₀^{-1/2}) = O(N L^{1/4} √M); (5) shift error O(M³) ≪ N L^{5/4} √M."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-quadratic-poly-shift-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-smooth-quadratic-poisson",
+        "L-goldbach-single-n-gallagher-major-arc-grh",
+        "L-goldbach-single-n-major-main-and-sieve-l2"
+      ],
+      "imports": [],
+      "source": "paper/single_n_goldbach_shifts.tex#thm:1",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ (a : ℕ) (b c : ℤ), 1 ≤ a → let P : ℕ → ℤ := fun m => (a : ℤ) * (m : ℤ) ^ 2 + b * (m : ℤ) + c; (∀ W φ : ℝ → ℝ, (∀ j : ℕ, ContDiff ℝ j W) → (∀ x : ℝ, 0 ≤ W x) → Function.support W ⊆ Set.Icc (1 / 5 : ℝ) (4 / 5) → (∀ j : ℕ, ContDiff ℝ j φ) → (∀ x : ℝ, 0 ≤ φ x) → Function.support φ ⊆ Set.Icc (1 / 2 : ℝ) 1 → ∃ C : ℝ, 0 < C ∧ ∃ N₀ : ℕ, ∀ N M : ℕ, N₀ ≤ N → Even N → (Real.log (N : ℝ)) ^ 2 ≤ (M : ℝ) → (M : ℝ) ^ 4 ≤ (N : ℝ) → let θw : ℕ → ℝ := fun n => if Nat.Prime n then Real.log (n : ℝ) else 0; let R_W : ℕ → ℝ := fun v => Finset.sum (Finset.range (v + 1)) (fun p => (W ((p : ℝ) / (N : ℝ)) * θw p) * (W (((v - p : ℕ) : ℝ) / (N : ℝ)) * θw (v - p))); let c_W : ℝ := intervalIntegral (fun u : ℝ => W u * W (1 - u)) 0 1 MeasureTheory.volume; let C₂ : ℝ := tprod (fun p : ℕ => if Nat.Prime p ∧ 2 < p then (1 - 1 / ((p : ℝ) - 1) ^ 2) else 1); let S_gold : ℕ → ℝ := fun v => 2 * C₂ * Finset.prod (v.primeFactors.filter (fun p => 2 < p)) (fun p => ((p : ℝ) - 1) / ((p : ℝ) - 2)); |Finset.sum (Finset.Icc 1 M) (fun m => φ ((m : ℝ) / (M : ℝ)) * R_W (((N : ℤ) - 2 * P m).toNat)) - c_W * (N : ℝ) * Finset.sum (Finset.Icc 1 M) (fun m => φ ((m : ℝ) / (M : ℝ)) * S_gold (((N : ℤ) - 2 * P m).toNat))| ≤ C * (N : ℝ) * (Real.log (N : ℝ)) ^ ((5 : ℝ) / 4) * Real.sqrt (M : ℝ)) ∧ (∃ C₀ c₁ : ℝ, 0 < C₀ ∧ 0 < c₁ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let M : ℕ := ⌊C₀ * (Real.log (N : ℝ)) ^ ((5 : ℝ) / 2)⌋₊; c₁ * (M : ℝ) ≤ (((Finset.Icc 1 M).filter (fun m => ∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ (p₁ : ℤ) + (p₂ : ℤ) + 2 * P m = (N : ℤ))).card : ℝ))",
+      "plain_statement": {
+        "zh": "定理 1(1) 一般二次多项式微扰：GRH 下对任意首项正整二次多项式 P(m) = am² + bm + c，全区间渐近公式与纯 (log N)^{5/2} 正比例结论同样对每个大偶数 N 零例外成立",
+        "en": "Theorem 1(1) General Quadratic Polynomial Shifts: under GRH, for any P(m) = am² + bm + c ∈ ℤ[m] with a > 0, both the full asymptotic formula on [(log N)², N^{1/4}] and positive proportion at pure C₀ (log N)^{5/2} hold exception-free"
+      },
+      "brief": {
+        "zh": "【科普导读】把平方微扰 2m² 换成任意一个首项系数为正的整系数二次多项式 2(am² + bm + c)（例如 2(m² + m + 1) 或 2(3m² - 5m + 7)），零例外单点哥德巴赫的纯 (log N)^{5/2} 阈值是否依然成立？答案是肯定的！本题一次性形式化任意二次多项式 2P(m) 在整个区间 [(log N)², N^{1/4}] 的精确 Hardy–Littlewood 渐近公式，以及在纯 M = ⌊C₀(log N)^{5/2}⌋ 范围内正比例整数 m 满足 N = p₁ + p₂ + 2P(m) 的结论。\n【技术证明路线】补齐论文定理 1(1) 最后一句关于一般二次多项式 2P(m) 的完整形式化：对 S_{P,φ}(θ) = ∑ φ(m/M) e(P(m)θ) 做模 q 泊松求和，完全二次高斯和满足 |G_{P,h}(r,q)| ≤ √(2 gcd(a,q) q) ≤ √(2a q)，配方法只引入线性偏移而不改变 van der Corput 二阶导数与主弧快衰减 O_{a,b,c,φ}(M q^{-1/2} (1+M²|β|)⁻²)；主弧结合已验证的 SingleNGallagherMajorArcGrh 完成渐近公式；对于一致二阶矩 ∑_{m≤M} 𝔖(N - 2P(m))² ≪_{a,b,c} M，只需对与 a 互素的奇无平方因子 d 用 2P(m) ≡ N (mod d) 至多 2^{ω(d)} 个解（整除 a 的有限素因子贡献常数因子），最后联用 CentralSieveUpper 与 Cauchy–Schwarz 得出正比例。",
+        "en": "[Plain Guide] Does our pure (log N)^{5/2} exception-free single-N Goldbach threshold remain valid if 2m² is replaced by 2P(m) = 2(am² + bm + c) for any quadratic polynomial with a > 0? Yes! This target formalizes both the full Hardy–Littlewood asymptotic formula across (log N)² ≤ M ≤ N^{1/4} and the positive-proportion conclusion at pure M = ⌊C₀ (log N)^{5/2}⌋ for every fixed P(m) = am² + bm + c ∈ ℤ[m] (a ≥ 1).\n[Proof Blueprint] Close the general quadratic polynomial clause of Theorem 1(1): apply Poisson summation mod q to S_{P,φ}(θ) = ∑ φ(m/M) e(P(m)θ); the complete quadratic Gauss sum obeys |G_{P,h}(r,q)| ≤ √(2 gcd(a,q) q) ≤ √(2a q), and completing the square only shifts the stationary phase linearly while preserving both the zero-log-loss global bound and rapid major-arc decay O_{P,φ}(M q^{-1/2}(1+M²|β|)⁻²). Combine with verified SingleNGallagherMajorArcGrh for the asymptotic formula, and pair with CentralSieveUpper plus ∑_{m≤M} 𝔖(N - 2P(m))² ≪_P M (at most 2^{ω(d)} roots mod odd squarefree d coprime to a, finite constant from p ∣ a) via Cauchy–Schwarz for positive proportion."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-cubic-quartic-asymptotic-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-gallagher-major-arc-grh",
+        "L-goldbach-single-n-cubic-shift-four-grh",
+        "L-goldbach-single-n-fourth-power-shift-eight-grh"
+      ],
+      "imports": [],
+      "source": "paper/single_n_goldbach_shifts.tex#thm:1",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ k : ℕ, (k = 3 ∨ k = 4) → ∀ W φ : ℝ → ℝ, (∀ j : ℕ, ContDiff ℝ j W) → (∀ x : ℝ, 0 ≤ W x) → Function.support W ⊆ Set.Icc (1 / 5 : ℝ) (4 / 5) → 0 < W (1 / 2) → (∀ j : ℕ, ContDiff ℝ j φ) → (∀ x : ℝ, 0 ≤ φ x) → Function.support φ ⊆ Set.Icc (1 / 2 : ℝ) 1 → 0 < φ (3 / 4) → ∀ ε η : ℝ, 0 < ε → 0 < η → let α : ℝ := if k = 3 then 4 else 8; ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let M : ℕ := ⌊(Real.log (N : ℝ)) ^ (α + ε)⌋₊; let θw : ℕ → ℝ := fun n => if Nat.Prime n then Real.log (n : ℝ) else 0; let R_W : ℕ → ℝ := fun v => Finset.sum (Finset.range (v + 1)) (fun p => (W ((p : ℝ) / (N : ℝ)) * θw p) * (W (((v - p : ℕ) : ℝ) / (N : ℝ)) * θw (v - p))); let c_W : ℝ := intervalIntegral (fun u : ℝ => W u * W (1 - u)) 0 1 MeasureTheory.volume; let C₂ : ℝ := tprod (fun p : ℕ => if Nat.Prime p ∧ 2 < p then (1 - 1 / ((p : ℝ) - 1) ^ 2) else 1); let S_gold : ℕ → ℝ := fun v => 2 * C₂ * Finset.prod (v.primeFactors.filter (fun p => 2 < p)) (fun p => ((p : ℝ) - 1) / ((p : ℝ) - 2)); |Finset.sum (Finset.Icc 1 M) (fun m => φ ((m : ℝ) / (M : ℝ)) * R_W (N - 2 * m ^ k)) - c_W * (N : ℝ) * Finset.sum (Finset.Icc 1 M) (fun m => φ ((m : ℝ) / (M : ℝ)) * S_gold (N - 2 * m ^ k))| ≤ η * (c_W * (N : ℝ) * Finset.sum (Finset.Icc 1 M) (fun m => φ ((m : ℝ) / (M : ℝ)) * S_gold (N - 2 * m ^ k)))",
+      "plain_statement": {
+        "zh": "定理 1(2) 立方与四次方微扰完整渐近公式：GRH 下在 M = ⌊(log N)^{4+ε}⌋ (k=3) 与 ⌊(log N)^{8+ε}⌋ (k=4) 处满足相对误差 o(1) 的精确 Hardy–Littlewood 渐近公式",
+        "en": "Theorem 1(2) Cubic & Quartic Asymptotic Formulas: under GRH, at M = ⌊(log N)^{4+ε}⌋ (k=3) and ⌊(log N)^{8+ε}⌋ (k=4), ∑ φ(m/M) R_W(N - 2m^k) = c_W N ∑ φ(m/M) 𝔖(N - 2m^k)(1 + o(1))"
+      },
+      "brief": {
+        "zh": "【科普导读】此前我们已形式化了立方微扰 2m³ 在 (log N)^{4+ε}、四次方微扰 2m⁴ 在 (log N)^{8+ε} 处的正比例存在性。这道题把这两个结果补齐到完整渐近等式：对任意单个大偶数 N，光滑加权计数与 Hardy–Littlewood 奇异级数主项 c_W N ∑ φ(m/M) 𝔖(N - 2m^k) 的相对误差趋于 0（1 + o(1)），从而让定理 1(1)–(2) 的每一句话都 100% 端到端闭环！\n【技术证明路线】直接复用已验证的 SingleNGallagherMajorArcGrh 以及 SingleNCubicShiftFourGrh / SingleNFourthPowerShiftEightGrh 中的三次、四次 Weyl 小弧界与主弧替换估计，只需把原证明中只取下界的奇异级数主项保留为精确等式 c_W N ∑ φ(m/M) 𝔖(N - 2m^k) + O(MN R₀^{-1/k+ε'})，即可得到相对误差 ≤ η 的完整渐近公式。",
+        "en": "[Plain Guide] Building on our verified positive-proportion theorems for cubic shifts at (log N)^{4+ε} and quartic shifts at (log N)^{8+ε}, this target upgrades both to the full Hardy–Littlewood asymptotic formula ∑ φ(m/M) R_W(N - 2m^k) = c_W N ∑ φ(m/M) 𝔖(N - 2m^k)(1 + o(1)), making every clause of Theorem 1(1)–(2) 100% end-to-end formalized.\n[Proof Blueprint] Directly reuse verified SingleNGallagherMajorArcGrh together with the cubic and quartic Weyl minor-arc and major-arc replacement bounds already proved inside SingleNCubicShiftFourGrh and SingleNFourthPowerShiftEightGrh, keeping the exact completed major-arc main term c_W N ∑ φ(m/M) 𝔖(N - 2m^k) + O(MN R₀^{-1/k+ε'}) instead of passing to a lower bound."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-prime-k3-k4-loglog-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-general-2s-energy-grh",
+        "L-goldbach-single-n-prime-kth-power-grh"
+      ],
+      "imports": [],
+      "source": "paper/single_n_goldbach_shifts.tex#thm:2",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∃ C : ℝ, 0 < C ∧ ∀ ω : ℕ → ℝ, Filter.Tendsto ω Filter.atTop Filter.atTop → (∀ᶠ N : ℕ in Filter.atTop, 1 ≤ ω N ∧ ω N ≤ Real.log (N : ℝ)) → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → (let M₃ : ℕ := ⌊(Real.log (N : ℝ)) ^ (6 : ℝ) * (Real.log (Real.log (N : ℝ))) ^ ((16 : ℝ) / 3) * ω N⌋₊; let P₃ := (Finset.Icc 1 M₃).filter Nat.Prime; let Bad₃ := P₃.filter (fun l => ¬∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ N = p₁ + p₂ + 2 * l ^ 3); (Bad₃.card : ℝ) ≤ C * (ω N) ^ (-(3 : ℝ) / 16) * (P₃.card : ℝ)) ∧ (let M₄ : ℕ := ⌊(Real.log (N : ℝ)) ^ ((17 : ℝ) / 2) * (Real.log (Real.log (N : ℝ))) ^ (8 : ℝ) * ω N⌋₊; let P₄ := (Finset.Icc 1 M₄).filter Nat.Prime; let Bad₄ := P₄.filter (fun l => ¬∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ N = p₁ + p₂ + 2 * l ^ 4); (Bad₄.card : ℝ) ≤ C * (ω N) ^ (-(1 : ℝ) / 8) * (P₄.card : ℝ))",
+      "plain_statement": {
+        "zh": "定理 2(2) 精细对数对数阈值（k=3, 4）：去掉 +ε 损失，在 M₃ = (log N)^6 (log log N)^{16/3} ω(N) 与 M₄ = (log N)^{17/2} (log log N)^8 ω(N) 处给出精确例外素数衰减率 O(ω(N)^{-3/16}) 与 O(ω(N)^{-1/8})",
+        "en": "Theorem 2(2) Sharp loglog Thresholds for k=3, 4: removing +ε to reach M₃ = (log N)^6 (log log N)^{16/3} ω(N) and M₄ = (log N)^{17/2} (log log N)^8 ω(N) with exact exceptional prime decay O(ω(N)^{-3/16}) and O(ω(N)^{-1/8})"
+      },
+      "brief": {
+        "zh": "【科普导读】此前我们已形式化了任意次数 k ≥ 3 的单点素数 k 次幂定理（阈值为 (log N)^{γ_k + ε}）。在三次方 k=3 和四次方 k=4 这两个关键低次情形，去掉粗糙的 +ε 损失可以进一步把窗口压到极其精细的对数对数级别：(log N)^6 (log log N)^{16/3} ω(N)（k=3）与 (log N)^{17/2} (log log N)^8 ω(N)（k=4），并且精确量化例外素数比例的衰减速率分别为 O(ω(N)^{-3/16}) 和 O(ω(N)^{-1/8})！\n【技术证明路线】补齐论文定理 2(2) 在 k=3, 4 的零-ε 精细阈值：直接调用已验证的 Conjectures.Goldbach.SingleNGeneral2sEnergyGrh（分别取 s=4 与 s=8，q=2, H=M^k），核心关键是将 Hua 引理带 +ε 的矩界升级为无 ε 损失的精确上界：(1) k=3 需证立方 8 阶矩 I_{4,3}(M) = ∫_0^1 |∑_{m≤M} e(m³α)|^8 dα ≪ M^5（Vaughan 1986 Crelle 365 定理 2 / 主弧修剪 + 顺滑数或小弧节省）；(2) k=4 需证四次方 16 阶矩 I_{8,4}(M) = ∫_0^1 |∑_{m≤M} e(m⁴α)|^{16} dα ≪ M^{12}（Vaughan 1986/1989 Acta Math. 162 / 主弧修剪 + 14 阶矩或顺滑数迭代）。在 1 ≤ ω(N) ≤ log N 下有 log M ≪ log log N 且小素数 ℓ ≤ √M 的贡献 ≪ M^{-1/2} ≪ ω(N)^{-3/16}，直接代入即得一致常数 C。",
+        "en": "[Plain Guide] Building on our verified prime k-th power theorem at (log N)^{γ_k + ε} for all k ≥ 3, this target eliminates the +ε loss in the landmark low-degree cases k = 3 and k = 4, sharpening the thresholds to (log N)^6 (log log N)^{16/3} ω(N) and (log N)^{17/2} (log log N)^8 ω(N) with explicit exceptional prime decay O(ω(N)^{-3/16}) and O(ω(N)^{-1/8}).\n[Proof Blueprint] Close the sharp k=3, 4 clauses of Theorem 2(2): apply verified Conjectures.Goldbach.SingleNGeneral2sEnergyGrh at s = 4 (k=3) and s = 8 (k=4) with q = 2, H = M^k. The analytic core is upgrading Hua's +ε moments to ε-free upper bounds: (1) Vaughan (1986, J. Reine Angew. Math. 365, Thm. 2) 8th moment of cubes I_{4,3}(M) ≪ M^5; and (2) Vaughan (1986 Proc. LMS 52 / 1989 Acta Math. 162) 16th moment of fourth powers I_{8,4}(M) ≪ M^{12}. Under 1 ≤ ω(N) ≤ log N, log M ≪ log log N and small primes ℓ ≤ √M contribute O(M^{-1/2}) = o(ω(N)^{-3/16}), yielding an absolute constant C."
+      }
+    },
+    {
+      "id": "L-goldbach-single-n-prime-square-conditional-bridge-grh",
+      "desk": "goldbach",
+      "route_id": "single-n-polynomial-shifts",
+      "program": "grh",
+      "role": "target",
+      "parallel": true,
+      "assumptions": [],
+      "depends_on": [
+        "L-goldbach-single-n-gallagher-major-arc-grh",
+        "L-goldbach-single-n-major-main-and-sieve-l2"
+      ],
+      "imports": [],
+      "source": "paper/single_n_goldbach_shifts.tex#thm:3",
+      "statement": "by\n  classical\n  exact (∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) → ∀ (φ : ℝ → ℝ) (θ δ C₁ C₂ : ℝ), (∀ j : ℕ, ContDiff ℝ j φ) → (∀ x : ℝ, 0 ≤ φ x) → Function.support φ ⊆ Set.Icc (1 / 2 : ℝ) 1 → 0 < φ (3 / 4) → 0 < θ → θ ≤ 1 / 2 → 1 / 5 < δ → δ ≤ 1 / 2 → 0 < C₁ → 0 ≤ C₂ → (∀ (M r : ℕ) (c : ℤ) (η : ℝ), 2 ≤ M → 1 ≤ r → r ≤ M → Int.gcd c r = 1 → |η| ≤ 1 / ((r : ℝ) * (M : ℝ)) → let S_P : ℂ := Finset.sum (Finset.Icc 1 M) (fun n => ((φ ((n : ℝ) / (M : ℝ)) * ArithmeticFunction.vonMangoldt n : ℝ) : ℂ) * Complex.exp (((2 * Real.pi * ((n : ℝ) ^ 2 * ((c : ℝ) / (r : ℝ) + η)) : ℝ) : ℂ) * Complex.I)); ‖S_P‖ ≤ C₁ * (M : ℝ) * (((r : ℝ) * (1 + (M : ℝ) ^ 2 * |η|)) ^ (-θ) + (M : ℝ) ^ (-δ)) * (Real.log (M : ℝ)) ^ C₂) → ∀ ε : ℝ, 0 < ε → ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → Even N → let γ : ℝ := max (1 / θ + 1 / 2) (1 / δ); let M : ℕ := ⌊(Real.log (N : ℝ)) ^ (γ + ε)⌋₊; let P := (Finset.Icc 1 M).filter Nat.Prime; c₀ * (P.card : ℝ) ≤ ((P.filter (fun l => ∃ p₁ p₂ : ℕ, Nat.Prime p₁ ∧ Nat.Prime p₂ ∧ N = p₁ + p₂ + 2 * l ^ 2)).card : ℝ)",
+      "plain_statement": {
+        "zh": "定理 3(2) 素数平方微扰条件桥梁：若素数平方指数和满足全局节省 (r(1+M²|η|))^{-θ} + M^{-δ}（δ > 1/5），则在 GRH 下正比例素数 ℓ ≤ (log N)^{max(1/θ+1/2, 1/δ)+ε} 满足 N = p₁ + p₂ + 2ℓ²（平方根消去直达 5/2+ε）",
+        "en": "Theorem 3(2) Conditional Prime-Square Bridge: given global saving (r(1+M²|η|))^{-θ} + M^{-δ} (δ > 1/5) for S_{P,φ}, under GRH a positive proportion of primes ℓ ≤ (log N)^{max(1/θ+1/2, 1/δ)+ε} satisfy N = p₁ + p₂ + 2ℓ² (reaching 5/2+ε at θ=δ=1/2)"
+      },
+      "brief": {
+        "zh": "【科普导读】对于素数平方微扰 N = p₁ + p₂ + 2ℓ²，我们已在定理 3(1) 中形式化证明：想用主劣弧拆分打破前人的指数 5，素数平方指数和的劣弧节省必须跨过 δ > 1/5 的门槛（已知的 Ghosh 1/8 与 Harman–Kumchev 1/7 都不够）。这道题补齐定理 3(2) 的条件桥梁：一旦未来有人证明素数平方指数和满足 (r(1+M²|η|))^{-θ} + M^{-δ} 级别的估计，本定理立刻自动给出正比例素数 ℓ ≤ (log N)^{max(1/θ+1/2, 1/δ)+ε} 满足 N = p₁ + p₂ + 2ℓ²——在平方根消去 θ = δ = 1/2 下一步直达 (log N)^{5/2+ε}！\n【技术证明路线】补齐论文定理 3(2) 的端到端形式化：取主弧截断 R₀ = ⌊L^{1/θ + ε'}⌋（ε' > 0 足够小，总有 R₀ ≪ M/10）：(1) 小弧 𝔪(R₀) 由 Dirichlet 逼近 r(1+M²|η|) ≫ R₀ 代入假设与 Parseval 给出 M N L (R₀^{-θ} + M^{-δ}) (log M)^{C₂} = o(MN)；(2) 主弧 E² 替换误差直接把假设代入已验证的 SingleNGallagherMajorArcGrh 做二进壳层求和，(r(1+M²|β|))^{-θ} 项给出 R₀^{2-θ} N L² (log M)^{C₂} / M = o(MN)（因 M² ≫ L^{2/θ+1+2ε}），M^{-δ} 项给出 R₀² N L² (log M)^{C₂} / M^{1+δ} = o(MN)（由代数恒等式 2(1+1/θ)/(2+δ) ≤ max(1/θ+1/2, 1/δ)）；(3) 主弧交叉项 2 M_{a,q} E_{a,q} 局部化在 |β| ≪ L²/N 处，给出 O(N^{3/4}) = o(MN)；(4) 主弧主项 M_{a,q}² 同样局部化在 |β| ≪ L²/N（此时 M²|β| ≪ 1 无相位损失！），用扭曲二次高斯和引理 |ĝ_c(χ)| ≤ 4·2^{ω(r)} √r（引理 2.2）与 GRH 显式公式（复用 GmSmoothedExplicitFormula / GmDirichletZeroCount）得 GRH 误差 O(N M^{1/2} R₀^{1/2} (log M)³) = o(MN)，主项欧拉积局部因子 ≥ 1 - (p-1)^{-2} 故 𝔖_{prime-sq}(N) ≥ 2 C₂ > 0，下界 ≥ c₂ M N；(5) 素数幂 p^j (j ≥ 2) 贡献 O(M^{1/2} N L log L) = o(MN)；(6) 复用 CentralSieveUpper 的 Selberg 上界筛，配合素数上的奇异级数二阶矩 ∑_{ℓ≤M 素数} 𝔖(N - 2ℓ²)² ≪ M / log M（由一维 Selberg/Brun–Titchmarsh 上界筛 + Rankin 截断）和 Cauchy–Schwarz 得出正比例素数解。",
+        "en": "[Plain Guide] In Theorem 3(1) we formalized that major–minor splitting beats the prime-square exponent 5 for N = p₁ + p₂ + 2ℓ² iff the minor-arc saving exceeds δ > 1/5 (beyond Ghosh's 1/8 and Harman–Kumchev's 1/7). This target formalizes the conditional bridge Theorem 3(2): assuming a global saving (r(1+M²|η|))^{-θ} + M^{-δ} for S_{P,φ}, under GRH a positive proportion of primes ℓ ≤ (log N)^{max(1/θ+1/2, 1/δ)+ε} satisfy N = p₁ + p₂ + 2ℓ², hitting (log N)^{5/2+ε} under square-root cancellation θ = δ = 1/2.\n[Proof Blueprint] Close Theorem 3(2) end-to-end with cutoff R₀ = ⌊L^{1/θ + ε'}⌋ (small ε' > 0, so R₀ ≪ M/10): (1) minor arcs 𝔪(R₀) via Dirichlet approximation and Parseval give M N L (R₀^{-θ} + M^{-δ})(log M)^{C₂} = o(MN); (2) major-arc E² error via verified SingleNGallagherMajorArcGrh on dyadic shells gives R₀^{2-θ} N L² (log M)^{C₂}/M = o(MN) plus R₀² N L² (log M)^{C₂}/M^{1+δ} = o(MN) (using 2(1+1/θ)/(2+δ) ≤ max(1/θ+1/2, 1/δ)); (3) cross term 2 M_{a,q} E_{a,q} localized on |β| ≪ L²/N gives O(N^{3/4}) = o(MN); (4) major-arc main term M_{a,q}² localized on |β| ≪ L²/N (where M²|β| ≪ 1!) uses twisted quadratic Gauss sum bound |ĝ_c(χ)| ≤ 4·2^{ω(r)} √r (Lemma 2.2) + GRH (reusing GmSmoothedExplicitFormula / GmDirichletZeroCount) for error O(N M^{1/2} R₀^{1/2} (log M)³) = o(MN) and Euler product lower bound 𝔖_{prime-sq}(N) ≥ 2 C₂ > 0; (5) prime powers p^j (j ≥ 2) contribute o(MN); (6) verified CentralSieveUpper plus ∑_{ℓ≤M prime} 𝔖(N - 2ℓ²)² ≪ M / log M (via 1D upper sieve + Rankin tail) and Cauchy–Schwarz yield positive proportion of primes."
+      }
+    }
+  ]
+}

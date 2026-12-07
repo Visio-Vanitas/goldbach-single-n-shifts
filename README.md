@@ -18,7 +18,11 @@ Dirichlet GRH is passed purely as an explicit Mathlib `Prop` hypothesis (`∀ Q 
 | **Theorem 2(1)** (general $L^{2s}$ energy) | For every real $s \ge 1$, $|D|^{2s} \ll_s (\log X)^{2s+1}\sqrt{H}\, E_s(D)$ for missing Goldbach shifts $D \subset [-H,H]$ on admissible progressions $a + qk$. | **End-to-End Lean 4 Verified** | `Conjectures.Goldbach.SingleNGeneral2sEnergyGrh` |
 | **Theorem 2(2)** (almost-every prime $k$-th power, $\forall k \ge 3$) | For every integer $k \ge 3$, every $\varepsilon,\delta > 0$, and every sufficiently large even $N$, at most $\delta\,\pi(M)$ primes $\ell \le M = \lfloor(\log N)^{\gamma_k + \varepsilon}\rfloor$ fail $N = p_1 + p_2 + 2\ell^k$, with $\gamma_3 = 6$, $\gamma_4 = 17/2$, $\gamma_k = 2(k+1)+2/k$ ($k \ge 5$). | **End-to-End Lean 4 Verified** | `Conjectures.Goldbach.SingleNPrimeKthPowerGrh` |
 | **Theorem 3(1)** (prime-square $1/5$ barrier) | Major–minor Hölder interpolation beats the prime-square exponent `5` if and only if the minor-arc saving satisfies $\delta > 1/5$. | **End-to-End Lean 4 Verified** | `SingleNShifts.prime_square_minor_arc_fifth_barrier` |
-| **Theorem 1(1)–(2)** asymptotic equality & general $2P(m)$; **Theorem 2(2)** $(\log\log N)$ factors at $k=3,4$; **Theorem 3(2)** conditional bridge | Full Hardy–Littlewood asymptotic equality across $[(\log N)^2, N^{1/4}]$, arbitrary quadratic polynomials $2P(m)$, sharper $(\log\log N)^{16/3}\omega(N)$ / $(\log\log N)^8\omega(N)$ factors at $k=3,4$, and the conditional prime-square bridge for $\delta > 1/5$. | Classical prose in paper (Sections 2–5) | — |
+| **Theorem 1(1)** full asymptotic formula Eq. (1) over $[(\log N)^2, N^{1/4}]$ | $\sum \phi(m/M) R_W(N-2m^2) = c_W N \sum \phi(m/M)\mathfrak{S}(N-2m^2) + O(N(\log N)^{5/4}\sqrt{M})$. | **Open on `www.goldbach.tech`** | [`L-goldbach-single-n-square-shift-asymptotic-grh`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-single-n-square-shift-asymptotic-grh) |
+| **Theorem 1(1)** general quadratic polynomial $2P(m)$ | Both the full asymptotic formula and pure $C_0(\log N)^{5/2}$ positive proportion for any $P(m) = am^2+bm+c$ ($a \ge 1$). | **Open on `www.goldbach.tech`** | [`L-goldbach-single-n-quadratic-poly-shift-grh`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-single-n-quadratic-poly-shift-grh) |
+| **Theorem 1(2)** cubic & quartic asymptotic formulas ($k \in \{3, 4\}$) | Full Hardy–Littlewood asymptotic formula $(1 + o(1))$ at $M = \lfloor(\log N)^{\alpha_k + \varepsilon}\rfloor$ ($\alpha_3=4, \alpha_4=8$). | **Open on `www.goldbach.tech`** | [`L-goldbach-single-n-cubic-quartic-asymptotic-grh`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-single-n-cubic-quartic-asymptotic-grh) |
+| **Theorem 2(2)** sharp $(\log\log N)$ factors at $k \in \{3, 4\}$ | Removes $+\varepsilon$ via Vaughan's 8th/16th moments: $M_3 = (\log N)^6(\log\log N)^{16/3}\omega(N)$ and $M_4 = (\log N)^{17/2}(\log\log N)^8\omega(N)$ with decay $O(\omega^{-3/16})$ and $O(\omega^{-1/8})$. | **Open on `www.goldbach.tech`** | [`L-goldbach-single-n-prime-k3-k4-loglog-grh`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-single-n-prime-k3-k4-loglog-grh) |
+| **Theorem 3(2)** conditional prime-square bridge | Global hybrid bound $(r(1+M^2|\eta|))^{-\theta} + M^{-\delta}$ ($\delta > 1/5$) implies positive proportion of primes $\ell \le (\log N)^{\max(1/\theta+1/2,\, 1/\delta)+\varepsilon}$ (reaching $5/2+\varepsilon$ at $\theta=\delta=1/2$). | **Open on `www.goldbach.tech`** | [`L-goldbach-single-n-prime-square-conditional-bridge-grh`](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-single-n-prime-square-conditional-bridge-grh) |
 
 ### Supporting End-to-End Verified Pillars
 
@@ -44,9 +48,10 @@ Dirichlet GRH is passed purely as an explicit Mathlib `Prop` hypothesis (`∀ Q 
 │   ├── SingleNShifts/                      # 4 local core, interpolation, barrier & assembly modules
 │   └── VerifyAll.lean                      # Imports all main theorems and runs #print axioms
 ├── tasks/
-│   ├── single-n-polynomial-shifts.json     # Task specifications (6 core tasks)
-│   ├── single-n-thm1-k3-k4.json            # Task specifications (k=3, k=4 Theorem 1(2))
-│   └── verified-closure-manifest.json      # Exact SHA-256 & commit provenance for 8/8 tasks
+│   ├── single-n-polynomial-shifts.json     # Task specifications (6 core tasks, 6/6 proved)
+│   ├── single-n-thm1-k3-k4.json            # Task specifications (k=3, k=4 Theorem 1(2), 2/2 proved)
+│   ├── single-n-full-e2e-completion.json   # 5 companion tasks for 100% paper-wide E2E closure
+│   └── verified-closure-manifest.json      # Exact SHA-256 & commit provenance for 8/8 proved tasks
 ├── scripts/
 │   └── verify_all.py                       # Static TCB/SHA-256 checker & optional Lean audit
 ├── lakefile.toml                           # Lean 4.36.0 + Mathlib fc4f59e5 configuration

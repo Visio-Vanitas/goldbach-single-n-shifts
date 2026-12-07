@@ -113,7 +113,7 @@ For every real $s \ge 1$ and every subset $D \subset [-H, H] \cap \Z$ of shifts 
 E_s(D) := \int_{\T} \left|\sum_{k \in D} \e(k\alpha)\right|^{2s} d\alpha.
 \end{equation}
 \item \emph{(Single-$N$ exception-free almost-every prime $k$-th power for all $k \ge 3$.)}
-Let $\omega(N) \to \infty$ arbitrarily slowly, and for each integer $k \ge 3$ define
+Let $\omega(N) \to \infty$ slowly with $1 \le \omega(N) \le \log N$, and for each integer $k \ge 3$ define
 \[
 M_k(N) :=
 \begin{cases}
@@ -122,7 +122,7 @@ M_k(N) :=
 (\log N)^{2(k+1) + 2/k + \varepsilon}, & k \ge 5 \;\;(\text{for any fixed } \varepsilon > 0).
 \end{cases}
 \]
-Then for every sufficiently large even integer $N$ (with zero exceptions), \emph{almost every prime} $\ell \le M_k(N)$ satisfies $N = p_1 + p_2 + 2\ell^k$, with exceptional prime proportion $O_k(\omega(N)^{-3/16})$ for $k=3$, $O(\omega(N)^{-1/8})$ for $k=4$, and $O_{k,\varepsilon}((\log N)^{-\varepsilon/(2(k+1))})$ for $k \ge 5$.
+Then for every sufficiently large even integer $N$ (with zero exceptions), \emph{almost every prime} $\ell \le M_k(N)$ satisfies $N = p_1 + p_2 + 2\ell^k$, with exceptional prime proportion $O(\omega(N)^{-3/16})$ for $k=3$, $O(\omega(N)^{-1/8})$ for $k=4$, and $O_{k,\varepsilon}((\log N)^{-\varepsilon/(2(k+1))})$ for $k \ge 5$.
 \end{enumerate}
 \end{theorem}
 
@@ -132,7 +132,13 @@ Let $S_{P,\phi}(\alpha) := \sum_{n \ge 1} \phi(n/M) \Lambda(n) \e(n^2 \alpha)$.
 \begin{enumerate}
 \item \emph{(Optimality barrier.)} Interpolating the $L^4$ bound $\int_{\T} |S_{P,\phi}|^4 \ll M^2(\log M)^2$ of \cite{LZ2016} with a minor-arc bound $\sup_{\fm(R_0)} |S_{P,\phi}| \ll M^{1-\delta+o(1)}$ via H\"older exponent $t = 1/q \in [0, 1/4]$ beats the exponent $5$ of \cite[Corollary~2]{Hexagon2611} if and only if $\delta > 1/5$.
 In particular, both Ghosh's unconditional $\delta = 1/8$ \cite{Ghosh1981} and Harman--Kumchev's sieve minorant $\delta = 1/7$ \cite{HK2006} lie strictly below the $1/5$ threshold.
-\item \emph{(Conditional bridge.)} If $\sup_{\fm(R_0)} |S_{P,\phi}(\alpha)| \ll M (R_0^{-\theta} + M^{-\delta})(\log M)^C$ holds for some $\theta \in (0, 1/2]$ and $\delta \in (1/5, 1/2]$, then for every sufficiently large even integer $N$, a positive proportion of primes $\ell \le M = (\log N)^{\max(3/2 + 1/(2\theta),\, 1/\delta) + o(1)}$ satisfy $N = p_1 + p_2 + 2\ell^2$ (reaching $(\log N)^{5/2 + o(1)}$ under square-root cancellation $\theta = \delta = 1/2$).
+\item \emph{(Conditional bridge.)} Suppose there exist $\theta \in (0, 1/2]$, $\delta \in (1/5, 1/2]$, and $C_1, C_2 \ge 0$ such that
+\[
+\left|S_{P,\phi}\!\left(\frac{c}{r} + \eta\right)\right|
+\;\le\; C_1 M \Big(\big(r(1 + M^2|\eta|)\big)^{-\theta} + M^{-\delta}\Big) (\log M)^{C_2}
+\]
+uniformly for all $M \ge 2$, $1 \le r \le M$, $\gcd(c,r) = 1$, and $|\eta| \le (rM)^{-1}$.
+Then for every $\varepsilon > 0$ and every sufficiently large even integer $N$, a positive proportion of primes $\ell \le M = \lfloor (\log N)^{\max(1/\theta + 1/2,\, 1/\delta) + \varepsilon}\rfloor$ satisfy $N = p_1 + p_2 + 2\ell^2$ (reaching $(\log N)^{5/2 + \varepsilon}$ under square-root cancellation $\theta = \delta = 1/2$).
 \end{enumerate}
 \end{theorem}
 
@@ -239,18 +245,19 @@ For $\alpha = a/q + \beta$ on a major arc of $\fM(R_0)$, put $M_{a,q}(\beta) := 
 For every even $N$ and $(\log N)^2 \le M \le N^{1/4}$, $1 \le R_0 \le M/10$,
 \[
 \sum_{\fM(R_0)} \int M_{a,q}(\beta)^2 \e(-N(a/q+\beta)) S_\phi(2a/q + 2\beta)\, d\beta
-= c_W N \sum_{m \ge 1} \phi\!\left(\frac{m}{M}\right) \fS(N - 2m^2) + O_\varepsilon\!\left(M N R_0^{-1/2+\varepsilon}\right).
+= c_W N \sum_{m \ge 1} \phi\!\left(\frac{m}{M}\right) \fS(N - 2m^2) + O\!\left(M N R_0^{-1/2} + M^3\right).
 \]
 \end{lemma}
 
 \begin{proof}
 Since $W \in C_c^\infty((1/5, 4/5))$, extending the $\beta$-integral from $|\beta| \le \frac{R_0}{2rT}$ to $\R$ incurs an error $O_A(N^2 (N R_0/(rT))^{-A}) = O(N^{-10})$ because $T = 4M^2 \le 4N^{1/2}$.
-For each $m \in \operatorname{supp}(\phi(\cdot/M))$, the completed $\beta$-integral equals $\int_{\R} W(u/N) W((N - 2m^2 - u)/N)\,du = c_W N + O(M^2)$.
+For each $m \in \operatorname{supp}(\phi(\cdot/M))$, the completed $\beta$-integral equals $\int_{\R} W(u/N) W((N - 2m^2 - u)/N)\,du = c_W N + O(M^2)$ (summing over $1 \le m \le M$ to $O(M^3)$).
 Summing over lifted denominators $q \in \{r, 2r\}$ with $r \le R_0$: $q$ divisible by $4$ satisfies $\mu(q)=0$; odd squarefree $r$ and $q=2r$ pair up with $\e(-(N-2m^2)/2) = +1$ (since $N - 2m^2$ is even) to produce $2 \sum_{\substack{r \le R_0 \\ 2 \nmid r}} \frac{\mu(r)^2}{\varphi(r)^2} c_r(N - 2m^2)$.
-Using~\eqref{eq:poisson-major} on the tail $r > R_0$, the triangle inequality over $(a,r)=1$ bounds the omitted singular-series tail by
+Using~\eqref{eq:poisson-major} on the tail $r > R_0$ and partial summation from $\sum_{r \le X} r/\varphi(r) \ll X$, the triangle inequality over $(a,r)=1$ bounds the omitted singular-series tail without any $\varepsilon$-loss by
 \[
 M N \sum_{r > R_0} \frac{\mu(r)^2}{\varphi(r)^2} \cdot \varphi(r) \cdot \frac{\sqrt{2r}}{r}
-\;\ll_\varepsilon\; M N \sum_{r > R_0} r^{-3/2+\varepsilon} \;\ll_\varepsilon\; M N R_0^{-1/2+\varepsilon}. \qedhere
+\;=\; \sqrt{2}\, M N \sum_{r > R_0} \frac{\mu(r)^2}{\varphi(r)\sqrt{r}}
+\;\ll\; M N R_0^{-1/2}. \qedhere
 \]
 \end{proof}
 
@@ -326,8 +333,14 @@ Applying Lemma~\ref{lem:poisson}(2) with $A = 2$ and Lemma~\ref{lem:gallagher} o
 &\ll \sum_{q \le 2R_0} \sum_{j \ge 0} \frac{M}{\sqrt{q}\, 2^{2j}} \cdot \left(q \frac{2^j}{M^2} N L^2\right)
 \;\ll\; \frac{R_0^{3/2} N L^2}{M}.
 \end{align}
-By Cauchy--Schwarz, the cross term $2 M_{a,q} E_{a,q}$ is bounded by the geometric mean $(M N)^{1/2} (R_0^{3/2} N L^2 / M)^{1/2}$.
-Choosing $R_0 := M L^{-1/2} \in [1, M/10]$ equalizes~\eqref{eq:minor-err} and~\eqref{eq:major-err} at $N L^{5/4} M^{1/2}$ (verified formally in \texttt{circle\_method\_balance\_k2}), establishing~\eqref{eq:thm1-asymp}.
+For the cross term $2 M_{a,q} E_{a,q}$, since $|M_{a,q}(\beta)| \ll_A N \varphi(q)^{-1} (1 + N|\beta|)^{-A}$ is localized at scale $|\beta| \asymp 2^j/N$, Cauchy--Schwarz on dyadic shells $|\beta| \sim 2^j/N$ using Lemma~\ref{lem:gallagher} at $\Delta_j = 2^j/N$ yields
+\[
+\int_{\fM(R_0)} |M_{a,q}(\beta)|\, |E_{a,q}(\beta)|\, |S_\phi(2a/q + 2\beta)|\, d\beta
+\;\ll\; \sum_{q \le 2R_0} \frac{M}{\sqrt{q}} \sum_{j \ge 0} \left(\frac{N}{\varphi(q) 2^{2Aj}}\right)^{1/2} (q 2^j L^2)^{1/2}
+\;\ll\; M N^{1/2} L R_0^{1/2},
+\]
+which is $\le N^{7/8} L \ll N L^{5/4} M^{1/2}$ throughout $(\log N)^2 \le M \le N^{1/4}$ (as are the tail $M N R_0^{-1/2} = N L^{1/4} M^{1/2}$ and shift error $M^3 \le N^{3/4}$).
+Choosing $R_0 := \lfloor M L^{-1/2} \rfloor \in [1, M/10]$ equalizes~\eqref{eq:minor-err} and~\eqref{eq:major-err} at $N L^{5/4} M^{1/2}$ (verified formally in \texttt{circle\_method\_balance\_k2}), establishing~\eqref{eq:thm1-asymp}.
 
 Finally, since $\fS(v) \ge 2 C_2 > 0$ for every even $v$, taking $M = \lfloor C_0 L^{5/2} \rfloor$ with $C_0$ sufficiently large ensures $\sum_{m} \phi(m/M) R_W(N - 2m^2) \ge c_2 M N$.
 Let $\mathcal{G} := \{m \in (M/2, M] : R_W(N - 2m^2) > 0\}$.
@@ -369,7 +382,7 @@ For~(2), take $X = a = N$, $q = 2$, $H = M^k$, and $D = \{-\ell^k : M^{1/2} < \e
 By positivity of $E_s(D)$ as a solution count to $x_1 + \dots + x_s = y_1 + \dots + y_s$, we have $E_s(D) \le I_{s,k}(M) := \int_{\T} |\sum_{m=1}^M \e(m^k \alpha)|^{2s} d\alpha$.
 \begin{itemize}
 \item For $k = 3$, take $s = 4$: Vaughan's asymptotic $8$-th moment of cubes \cite{Vaughan1986} gives $I_{4,3}(M) \ll M^5$, so $|D|^8 \ll L^9 M^{3/2} M^5 = L^9 M^{13/2}$, whence $(|D|/\pi(M))^8 \ll L^9 (\log M)^8 / M^{3/2} \ll \omega(N)^{-3/2}$.
-\item For $k = 4$, take $s = 8$: the classical asymptotic $16$-th moment of fourth powers \cite{Hua1938,Vaughan1997} gives $I_{8,4}(M) \ll M^{12}$, so $|D|^{16} \ll L^{17} M^2 M^{12} = L^{17} M^{14}$, whence $(|D|/\pi(M))^{16} \ll L^{17} (\log M)^{16} / M^2 \ll \omega(N)^{-2}$.
+\item For $k = 4$, take $s = 8$: Vaughan's $\varepsilon$-free $16$-th moment of fourth powers \cite{Vaughan1986b,Vaughan1989,Vaughan1997} (sharpening Hua's lemma \cite{Hua1938}) gives $I_{8,4}(M) \ll M^{12}$, so $|D|^{16} \ll L^{17} M^2 M^{12} = L^{17} M^{14}$, whence $(|D|/\pi(M))^{16} \ll L^{17} (\log M)^{16} / M^2 \ll \omega(N)^{-2}$ (since $\omega(N) \le \log N$ implies $\log M \ll \log\log N$ and the small primes $\ell \le M^{1/2}$ contribute $O(M^{-1/2}) = o(\omega(N)^{-1/8})$).
 \item For $k \ge 5$, take $s = \frac{1}{2}k(k+1)$.
 Grouping solutions to $m_1^k + \dots + m_s^k = n_1^k + \dots + n_s^k$ by the values $h_j = \sum_{i=1}^s (m_i^j - n_i^j)$ ($1 \le j \le k-1$, at most $(2s)^{k-1} M^{k(k-1)/2}$ tuples) and applying positivity in $(\alpha_1, \dots, \alpha_k)$ gives
 \[
@@ -387,9 +400,17 @@ Suppose $\sup_{\fm(R_0)} |S_{P,\phi}| \ll M^{1-\delta+o(1)}$ with $\delta \in (0
 Interpolating $\|V\|_p \ll L^{1+t} M^t$ ($t = 1/q = 1 - 1/p \in [0, 1/4]$) with $\|S_{P,\phi}\|_{L^q(\fm)} \le (M^{1-\delta+o(1)})^{1-4t} (M^2(\log M)^2)^t$ gives minor-arc contribution $\ll L^{1+t} M^{1 - \delta - (1/2 - 4\delta)t + o(1)}$, which is $o(M)$ when $M \gg L^{\gamma(t)+o(1)}$ with $\gamma(t) = (1 + t)/(\delta + (1/2 - 4\delta)t)$.
 Now $\gamma(t) < 5$ holds if and only if $(1 - 4t)(1 - 5\delta) < 0$ (formally verified in \texttt{prime\_square\_minor\_arc\_fifth\_barrier}), which admits a solution $t \in [0, 1/4]$ if and only if $\delta > 1/5$, in which case the optimum is attained at $t = 0$ ($L^1$--$L^\infty$).
 
-For~(2), choosing $R_0 = L^{1/\theta + o(1)}$ makes the minor-arc contribution $O(M N L (R_0^{-\theta} + M^{-\delta})(\log M)^C) = o(MN)$ whenever $M \gg L^{1/\delta + o(1)}$.
-On $\fM(R_0)$, Lemma~\ref{lem:gauss} together with the GRH explicit formula on $\chi \bmod q$ bounds $|S_{P,\phi}(2a/q+2\beta)|$ by $M q^{-1/2} \prod_{p \mid q}(1 + 2/\sqrt{p}) (1 + M^2|\beta|)^{-A}$ plus a negligible GRH error; inserting this into Lemma~\ref{lem:gallagher} gives major-arc error $O(R_0^{3/2} N L^2 / M)$, which is $o(MN)$ when $M \gg L R_0^{3/4}$ (or $L^{3/2} R_0^{1/2}$ via $K_f$).
-Balancing $R_0 = L^{1/\theta+o(1)}$ yields $M = L^{\max(3/2 + 1/(2\theta),\, 1/\delta)+o(1)}$.
+For~(2), set $\gamma := \max(1/\theta + 1/2,\, 1/\delta)$, $M = \lfloor L^{\gamma + \varepsilon} \rfloor$, and $R_0 = \lfloor L^{1/\theta + \varepsilon'} \rfloor$ with $0 < \varepsilon' < \min(\varepsilon/4, 1/4)$, so $10 R_0 \le M$.
+On $\fm(R_0)$, Dirichlet's approximation theorem gives $1 \le r \le M$ with $|2\alpha - c/r| \le (rM)^{-1}$ and $r(1 + M^2|2\alpha - c/r|) \gg R_0$, so the assumed bound and Parseval $\int_{\T} |P|^2 \ll NL$ yield minor-arc contribution $\ll M N L (R_0^{-\theta} + M^{-\delta})(\log M)^{C_2} = o(MN)$.
+On $\fM(R_0)$, substituting the same bound into Lemma~\ref{lem:gallagher} on dyadic shells $|\beta| \sim 2^j/M^2$ bounds the $E_{a,q}^2$ replacement error by
+\[
+\ll \frac{R_0^{2-\theta} N L^2 (\log M)^{C_2}}{M} + \frac{R_0^2 N L^2 (\log M)^{C_2}}{M^{1+\delta}} \;=\; o(MN),
+\]
+using $M^2 \ge L^{2/\theta + 1 + 2\varepsilon}$ for the first term and the elementary identity $2(1 + 1/\theta)/(2 + \delta) \le \max(1/\theta + 1/2,\, 1/\delta)$ for the second.
+The cross term $2 M_{a,q} E_{a,q}$ is localized on $|\beta| \ll L^2/N$, contributing $O(N^{3/4}) = o(MN)$.
+Likewise, the main term $M_{a,q}^2$ is localized on $|\beta| \ll L^2/N$ (where $M^2|\beta| \ll 1$), so expanding $S_{P,\phi}$ via characters $\chi \bmod r$, applying Lemma~\ref{lem:gauss} and GRH partial summation gives a GRH error $O(N M^{1/2} R_0^{1/2} (\log M)^3) = o(MN)$ (as $M \ge L^{1/\theta + 1/2 + \varepsilon} \gg R_0 (\log M)^6$), while the principal character yields the singular series $\fS_{\text{prime-sq}}(N) \ge 2 C_2 > 0$ (each odd prime local factor is $\ge 1 - (p-1)^{-2}$) and total weighted count $\ge c_2 M N$.
+Higher prime powers $p^j$ ($j \ge 2$) contribute $O(M^{1/2} N L \log L) = o(MN)$.
+Finally, combining Selberg's upper sieve $R_W(N - 2\ell^2) \ll N \fS(N - 2\ell^2)$ with $\sum_{\ell \le M \text{ prime}} \fS(N - 2\ell^2)^2 \ll M / \log M$ (via Brun--Titchmarsh / 1D Selberg sieve on $d \le M^{1/4}$ and Rankin's trick on $d > M^{1/4}$) and Cauchy--Schwarz yields $|\mathcal{G}_P| \ge c_0 \pi(M)$.
 \end{proof}
 
 \section{End-to-End Lean~4 Formalization and Machine Verification}\label{sec:lean}
@@ -431,9 +452,9 @@ Task ID (\texttt{L-goldbach-single-n-...}) & Lean Module (\texttt{Conjectures.Go
 \end{tabular}
 \end{table}
 
-\begin{remark}[Exact scope of machine-verified versus classical statements]
+\begin{remark}[Exact scope of machine-verified versus in-flight completion statements]
 The positive-proportion main theorems of Theorem~\ref{thm:1}(1)--(2) for $2m^k$ ($k \in \{2, 3, 4\}$, at pure $\lfloor C_0(\log N)^{5/2}\rfloor$, $\lfloor(\log N)^{4+\varepsilon}\rfloor$, and $\lfloor(\log N)^{8+\varepsilon}\rfloor$), the full $L^{2s}$ energy bound of Theorem~\ref{thm:2}(1) for all real $s \ge 1$, the uniform almost-every prime $k$-th power theorem of Theorem~\ref{thm:2}(2) for all $k \ge 3$ at $\lfloor(\log N)^{\gamma_k+\varepsilon}\rfloor$ ($\gamma_3 = 6$, $\gamma_4 = 17/2$, $\gamma_k = 2(k+1)+2/k$), and the $1/5$ prime-square optimality barrier Theorem~\ref{thm:3}(1) are completely kernel-verified end-to-end in Lean~4.36.0 with Dirichlet GRH passed purely as an explicit Mathlib hypothesis.
-The following secondary refinements remain classical prose proofs in Sections~2--5: the full Hardy--Littlewood asymptotic equality~\eqref{eq:thm1-asymp} over the whole range $[(\log N)^2, N^{1/4}]$ and the extension from $2m^2$ to arbitrary quadratic polynomials $2P(m)$ in Theorem~\ref{thm:1}(1), the sharper $(\log\log N)^{16/3}\omega(N)$ and $(\log\log N)^8\omega(N)$ factors at $k \in \{3, 4\}$ in Theorem~\ref{thm:2}(2), and the conditional prime-square bridge Theorem~\ref{thm:3}(2).
+The five remaining secondary clauses---the full Hardy--Littlewood asymptotic formula~\eqref{eq:thm1-asymp} over $[(\log N)^2, N^{1/4}]$, general quadratic polynomials $2P(m)$, cubic and quartic asymptotic formulas in Theorem~\ref{thm:1}(2), the sharper $(\log\log N)$ factors at $k \in \{3, 4\}$ in Theorem~\ref{thm:2}(2), and the conditional prime-square bridge Theorem~\ref{thm:3}(2)---are proved classically in Sections~2--5 and have been published as five companion closure tasks under route \texttt{single-n-polynomial-shifts} on \texttt{www.goldbach.tech} toward 100\% paper-wide formalization.
 \end{remark}
 
 \section*{Numerical Verification}
@@ -467,6 +488,8 @@ We warmly thank the Goldbach collaborative formalization platform (\url{https://
 \bibitem{Perelli1996} A.~Perelli, \emph{Goldbach numbers represented by polynomials}, Rev.\ Mat.\ Iberoam.\ \textbf{12} (1996), 477--490.
 \bibitem{SaffariVaughan1977} B.~Saffari and R.~C.~Vaughan, \emph{On the fractional parts of $x/n$ and related sequences, II}, Ann.\ Inst.\ Fourier \textbf{27} (1977), 1--30.
 \bibitem{Vaughan1986} R.~C.~Vaughan, \emph{On Waring's problem for cubes}, J.\ Reine Angew.\ Math.\ \textbf{365} (1986), 122--170.
+\bibitem{Vaughan1986b} R.~C.~Vaughan, \emph{On Waring's problem for smaller exponents}, Proc.\ London Math.\ Soc.\ (3) \textbf{52} (1986), 445--463.
+\bibitem{Vaughan1989} R.~C.~Vaughan, \emph{A new iterative method in Waring's problem}, Acta Math.\ \textbf{162} (1989), 1--71.
 \bibitem{Vaughan1997} R.~C.~Vaughan, \emph{The Hardy--Littlewood Method}, 2nd ed., Cambridge Univ.\ Press, 1997.
 \bibitem{Wooley2016} T.~D.~Wooley, \emph{The cubic case of the main conjecture in Vinogradov's mean value theorem}, Adv.\ Math.\ \textbf{294} (2016), 532--561.
 \end{thebibliography}
